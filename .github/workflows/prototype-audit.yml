@@ -3,7 +3,8 @@ name: NOVA ONE prototype audit
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, "feat/**", "fix/**"]
+  workflow_dispatch:
 
 permissions:
   contents: read
