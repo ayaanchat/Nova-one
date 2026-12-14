@@ -73,3 +73,7 @@ The prioritised, public-first implementation sequence and acceptance criteria ar
 ## Ownership
 
 This repository is maintained under the GitHub account that owns `ayaanchat/Nova-one`.
+
+
+## Partner directory
+See [partners.html](./partners.html) for official platform developer/partner entry points and [docs/partner-outreach-plan.md](./docs/partner-outreach-plan.md) for the approval and Play Store readiness checklist. These are prospective contacts only; no partnership is claimed.
