@@ -1,34 +1,44 @@
 # NOVA ONE — Backend foundation blueprint
 
-## Goal of this milestone
-Prepare a small, low-cost backend foundation for the first real NOVA ONE use case: authenticated people creating and managing P2P help requests/offers.
+## Goal
+Prepare a security-first backend design for two early use cases: P2P help requests/offers and a manufacturer-to-customer product directory.
 
-## Suggested first backend
-Use **Supabase** as a candidate backend because it combines managed PostgreSQL, authentication, and row-level security. This is a design choice, not a connected or deployed service. The repository currently has no Supabase project credentials.
+## Suggested backend
+Supabase is a candidate because it combines managed PostgreSQL, authentication, and row-level security. This is a design choice only. No Supabase project or credentials are connected.
 
-## Files
-- `database/schema.sql`: starter PostgreSQL schema and row-level security policies.
-- `connect.html`: local-only P2P interaction prototype; it does not call a backend.
+## Repository files
+- `database/schema.sql`: PostgreSQL starter schema and row-level security policies.
+- `connect.html`: local-only P2P interaction prototype.
+- `manufacturers.html`: local-only manufacturer listing preview.
+- `docs/business-model.md`: proposed public-first business rules.
 
 ## Data model
 - `profiles`: private profile basics linked to the authentication user ID.
 - `p2p_requests`: need/offer, category, short description, optional general area, status, and moderation status.
-- No phone number, precise address, payment details, or direct contact details are stored in this first version.
+- `manufacturers`: business name, short description, general area, owner, and manual verification status.
+- `products`: manufacturer link, product name, description, optional INR price, availability, owner, and moderation status.
+- No phone number, precise address, payment details, bank details, or private contact details are stored in this draft.
 
-## Access rules in the starter SQL
-- Anonymous/public access is not granted.
-- Signed-in users can see approved/open posts and their own posts.
-- Users can create only their own pending posts.
-- Users cannot update ownership or moderation status through the normal authenticated table grant.
-- Profiles are private to their owner.
+## Access and visibility rules
+- Anonymous/public access is not granted in this starter.
+- Signed-in users can see approved/open P2P posts and their own posts.
+- Manufacturer directory entries appear only after approval and while active; owners can see their own entries.
+- Products appear only after product approval and approval/activation of their parent manufacturer; owners can see their own products.
+- Users can create only their own pending P2P requests, manufacturer records, and products.
+- Ordinary users cannot edit ownership or moderation/verification status through the granted update columns.
+- Product creation checks that the signed-in user owns the parent manufacturer record.
+
+## Important moderation boundary
+This SQL does not create an admin panel or a trusted approval process. Do not expose moderation credentials in a browser app. Approval/rejection must be implemented through a protected server-side/admin workflow with audit logging.
 
 ## Before connecting a real app
-1. Create a Supabase project and keep its keys private. Never commit service-role keys or passwords.
-2. Apply `database/schema.sql` in a test project first and verify policies using two separate test accounts.
-3. Add server-side input validation, rate limiting, moderation queue, report/block tools, account deletion, and data-retention rules.
-4. Add authentication using the provider's supported client library; never implement password storage yourself.
-5. Connect the frontend only after the database and policies pass tests.
-6. Add logging that avoids storing passwords, tokens, or unnecessary personal data.
+1. Create a Supabase project and keep all secret/service-role keys private. Never commit keys or passwords.
+2. Apply the SQL in a disposable test project first.
+3. Test visibility and update restrictions with at least two separate user accounts, including attempts to change owner IDs and approval states.
+4. Add server-side input validation, rate limiting, moderation queue, report/block tools, account deletion, and data-retention rules.
+5. Add authentication using the provider's supported client library; never implement password storage yourself.
+6. Connect the frontend only after the database and policies pass tests.
+7. Add logging that avoids storing passwords, tokens, or unnecessary personal data.
 
 ## Current limitations
-This is a starter blueprint and SQL draft only. It has not been run against a Supabase project, security-audited, or deployed. The current P2P page remains local-only. No real sign-in, cross-user matching, messaging, notifications, payments, or provider integration is active.
+This is a starter SQL and design document only. It has not been run against Supabase, security-audited, or deployed. The P2P and manufacturer pages remain local-only previews. There is no real sign-in, cross-user matching, product catalogue, messaging, notifications, payment, or provider integration active.
