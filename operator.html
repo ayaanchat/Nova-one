@@ -34,21 +34,21 @@ h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;margin:42px 0 10px}.muted{c
 हम लोगों को प्राथमिकता देने वाला मंच बना रहे हैं, जहाँ रोज़मर्रा की सेवाएँ ढूँढना, निर्माताओं से सीधे जुड़ना और उपयोगी अवसर पाना आसान हो।
 
 हमारे सिद्धांत:
-• Affordable access
-• Direct connections
-• Fair opportunities
-• Respectful partnerships
+• किफायती पहुँच
+• सीधा जुड़ाव
+• समान अवसर
+• सम्मानजनक साझेदारी
 
 यह सफर अभी शुरू हुआ है। NOVA ONE को कदम-दर-कदम बनाते हुए हमारे साथ जुड़ें।
 
 #NOVAONE #PeopleFirst #DigitalIndia #Innovation</div><div class="links"><button class="btn" id="copy">लॉन्च पोस्ट कॉपी करें</button></div><p id="copyStatus" class="muted" aria-live="polite"></p></article>
 </section>
 <div class="note"><strong>महत्वपूर्ण:</strong> यह डैशबोर्ड का पूर्वावलोकन है, जुड़ा हुआ सोशल मीडिया कंट्रोल पैनल नहीं। यह लॉगिन, पोस्ट प्रकाशित, संदेश पढ़ या चेकलिस्ट डेटा भेज नहीं सकता। लाइव इंटीग्रेशन के लिए आधिकारिक अनुमति और सुरक्षित बैकएंड ज़रूरी हैं। पासवर्ड या OTP साझा न करें।</div>
-<footer>© NOVA ONE · Founder-owned project · एक विंडो। अनेक संभावनाएँ।</footer>
+<footer>© NOVA ONE · संस्थापक के स्वामित्व वाला प्रोजेक्ट · एक विंडो। अनेक संभावनाएँ।</footer>
 </main>
 <script>
 const ids=["t1","t2","t3","t4","t5","t6"];
-function refresh(){let done=0;ids.forEach(id=>{const el=document.getElementById(id);el.checked=localStorage.getItem("nova-one-"+id)==="1";if(el.checked)done++;});document.getElementById("progress").style.width=(done/ids.length*100)+"%";document.getElementById("count").textContent=done+" of "+ids.length+" पूरे";}
+function refresh(){let done=0;ids.forEach(id=>{const el=document.getElementById(id);el.checked=localStorage.getItem("nova-one-"+id)==="1";if(el.checked)done++;});document.getElementById("progress").style.width=(done/ids.length*100)+"%";document.getElementById("count").textContent=ids.length+" में से "+done+" पूरे";}
 ids.forEach(id=>document.getElementById(id).addEventListener("change",e=>{localStorage.setItem("nova-one-"+id,e.target.checked?"1":"0");refresh();}));
 document.getElementById("copy").addEventListener("click",async()=>{const text=document.getElementById("post").innerText;try{await navigator.clipboard.writeText(text);document.getElementById("copyStatus").textContent="लॉन्च पोस्ट कॉपी हो गई।"; }catch(e){document.getElementById("copyStatus").textContent="इस ब्राउज़र में कॉपी सुविधा उपलब्ध नहीं है। पोस्ट का टेक्स्ट चुनकर मैन्युअल रूप से कॉपी करें।"; }});
 refresh();
