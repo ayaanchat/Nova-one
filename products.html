@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>उत्पाद जोड़ें — NOVA ONE</title>
+<style>
+:root{--bg:#0b1220;--panel:#142238;--line:#2a405b;--text:#f4f7fb;--muted:#a6b6ca;--accent:#65e0bd}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,sans-serif}.wrap{max-width:760px;margin:auto;padding:22px}.brand{font-weight:850;letter-spacing:.13em}.brand span{color:var(--accent)}a{color:var(--accent)}h1{font-size:clamp(2rem,7vw,3.2rem);line-height:1.08;margin:34px 0 12px}.muted{color:var(--muted)}.card{margin:18px 0;padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--panel)}form{display:grid;gap:12px}label{font-size:.92rem;color:var(--muted)}input,select,textarea{display:block;width:100%;margin-top:5px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1728;color:white;font:inherit}button{padding:13px;border:0;border-radius:11px;background:var(--accent);color:#082019;font-weight:750;font:inherit;cursor:pointer}.notice{border-left:3px solid var(--accent);padding:12px;background:#102032;color:var(--muted);font-size:.9rem}.preview{display:none}.preview h2{margin-top:0}.price{font-size:1.4rem;color:var(--accent);font-weight:800}.status{color:var(--accent);min-height:24px}@media(max-width:600px){.wrap{padding:17px}}
+</style></head>
+<body><main class="wrap">
+<div class="brand">NOVA <span>ONE</span></div>
+<h1>अपना उत्पाद जोड़ें</h1>
+<p class="muted">निर्माता अपने उत्पाद का नाम, जानकारी, कीमत और उपलब्धता का पूर्वावलोकन बना सकते हैं।</p>
+<section class="card"><h2>उत्पाद विवरण (डेमो)</h2>
+<form id="productForm">
+<label>निर्माता का व्यवसाय नाम<input id="maker" required maxlength="100" placeholder="जैसे: ABC Foods"></label>
+<label>उत्पाद का नाम<input id="product" required maxlength="120" placeholder="उत्पाद का नाम"></label>
+<label>उत्पाद की श्रेणी<select id="category" required><option value="">श्रेणी चुनें</option><option>कृषि और खाद्य</option><option>कपड़ा और परिधान</option><option>घर और फर्नीचर</option><option>उपकरण और मशीनरी</option><option>अन्य</option></select></label>
+<label>संक्षिप्त विवरण<textarea id="description" rows="3" required maxlength="800" placeholder="उत्पाद की सही और स्पष्ट जानकारी"></textarea></label>
+<label>कीमत (₹, वैकल्पिक)<input id="price" type="number" min="0" max="999999999" step="0.01" placeholder="उदाहरण: 250"></label>
+<label>उपलब्धता<select id="availability"><option>उपलब्ध</option><option>सीमित उपलब्धता</option><option>अभी उपलब्ध नहीं</option></select></label>
+<label><input id="confirm" type="checkbox" required style="display:inline-block;width:auto"> मैं पुष्टि करता/करती हूँ कि जानकारी सही है और समझता/समझती हूँ कि यह केवल डेमो है।</label>
+<button type="submit">उत्पाद का पूर्वावलोकन बनाएं</button>
+</form><p class="status" id="status" aria-live="polite"></p></section>
+<section class="card preview" id="preview" aria-live="polite"><h2 id="previewName"></h2><p class="muted" id="previewMaker"></p><p id="previewDescription"></p><p class="price" id="previewPrice"></p><p class="muted" id="previewAvailability"></p></section>
+<div class="notice"><b>महत्वपूर्ण:</b> यह पेज अभी कोई खाता नहीं बनाता और कोई डेटा सर्वर पर नहीं भेजता या सेव नहीं करता। वास्तविक लिस्टिंग के लिए लॉगिन, निर्माता सत्यापन, मॉडरेशन और सुरक्षित बैकएंड जोड़ना बाकी है। फोन नंबर, बैंक जानकारी या निजी पता यहाँ न डालें।</div>
+<p><a href="./manufacturers.html">← निर्माता पेज</a> · <a href="./index.html">NOVA ONE होम</a></p>
+</main><script>
+document.getElementById('productForm').addEventListener('submit',e=>{e.preventDefault();const val=id=>document.getElementById(id).value.trim();const price=val('price');document.getElementById('previewName').textContent=val('product');document.getElementById('previewMaker').textContent=val('maker')+' · '+val('category');document.getElementById('previewDescription').textContent=val('description');document.getElementById('previewPrice').textContent=price?'₹'+Number(price).toLocaleString('en-IN'):'कीमत साझा नहीं की गई';document.getElementById('previewAvailability').textContent=val('availability');document.getElementById('preview').style.display='block';document.getElementById('status').textContent='पूर्वावलोकन तैयार है। कोई जानकारी भेजी या सेव नहीं हुई।';});
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}
+</script></body></html>
