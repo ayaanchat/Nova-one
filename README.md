@@ -13,10 +13,12 @@ It includes:
 - Service categories for mobility, food, shopping, P2P connections, and daily help.
 - Basic category filtering and keyword search.
 - A local-only demo request form.
+- A web app manifest and SVG app icon for installability on supported browsers.
+- A service worker that caches the app shell for basic offline reopening.
 
 ## Important status
 
-This is a front-end prototype only. It does **not** yet connect to Ola, Uber, Rapido, food delivery or shopping providers, payment gateways, or real P2P users. No request form data is transmitted or stored. Live integrations will require provider approval/API access, backend services, privacy and security controls, and user-safety workflows.
+This is a front-end prototype only. Serve it over HTTPS (for example, GitHub Pages) to enable service workers and install prompts in supported browsers. It does **not** yet connect to Ola, Uber, Rapido, food delivery or shopping providers, payment gateways, or real P2P users. No request form data is transmitted or stored. Live integrations will require provider approval/API access, backend services, privacy and security controls, and user-safety workflows.
 
 ## Product direction
 
