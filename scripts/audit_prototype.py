@@ -117,7 +117,7 @@ for page in pages:
     check_page(page)
 
 if errors:
-    print("\\n".join(f"ERROR: {item}" for item in errors))
+    print("\n".join(f"ERROR: {item}" for item in errors))
     sys.exit(1)
 
 print(
