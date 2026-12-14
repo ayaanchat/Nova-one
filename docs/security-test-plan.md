@@ -5,11 +5,12 @@ Run these checks in a separate Supabase staging project, never against productio
 ## Test setup
 
 1. Apply `database/schema.sql` to a disposable staging project.
-2. Create test users A and B through Supabase Auth.
-3. Create one manufacturer owned by A and one manufacturer owned by B. Keep both pending initially.
-4. Create one pending product under each manufacturer's own account.
-5. Sign in as A or B for each test. Verify results from the client role, not only from the SQL editor's privileged role.
-6. Record the test date, schema commit, account labels (not passwords/tokens), expected result, and actual result.
+2. Apply `database/migrations/20261214_harden_owner_updates.sql` before running owner-update tests.
+3. Create test users A and B through Supabase Auth.
+4. Create one manufacturer owned by A and one manufacturer owned by B. Keep both pending initially.
+5. Create one pending product under each manufacturer's own account.
+6. Sign in as A or B for each test. Verify results from the client role, not only from the SQL editor's privileged role.
+7. Record the test date, schema and migration commit, account labels (not passwords/tokens), expected result, and actual result.
 
 ## Required test matrix
 
@@ -20,22 +21,36 @@ Run these checks in a separate Supabase staging project, never against productio
 | P2P | Create an open, pending request owned by A | Allowed |
 | P2P | Read A's own pending request | Allowed |
 | P2P | Read B's pending request | No row returned |
-| P2P | Change A's description or close A's request | Allowed |
+| P2P | Change A's post type, category, description, area, or status | Allowed |
 | P2P | Change owner_id or moderation_status | Denied by column privileges |
+| P2P | Change updated_at directly | Denied by column privileges |
 | Manufacturers | Create A's own pending manufacturer | Allowed |
 | Manufacturers | Read A's pending manufacturer | Allowed |
 | Manufacturers | Read B's pending manufacturer | No row returned |
-| Manufacturers | Change business details/status on A's own record | Allowed |
-| Manufacturers | Change owner_id or verification_status | Denied by column privileges |
+| Manufacturers | Change A's business_name, description, or general_area | Allowed |
+| Manufacturers | Change status or verification_status | Denied by column privileges |
+| Manufacturers | Change owner_id or updated_at directly | Denied by column privileges |
 | Products | Add a pending product under A's manufacturer | Allowed |
 | Products | Add a product under B's manufacturer | Denied |
 | Products | Read A's own pending product | Allowed |
 | Products | Read another owner's pending product | No row returned |
-| Products | Change owner_id or moderation_status | Denied by column privileges |
+| Products | Change product_name, description, price_inr, or availability | Allowed |
+| Products | Change owner_id, moderation_status, or updated_at directly | Denied by column privileges |
+| Timestamps | Supply a forged updated_at value during INSERT | Trigger replaces it with database time |
 | Public directory | Read approved product under approved+active manufacturer | Visible to authenticated users |
 | Public directory | Read approved product under pending/inactive manufacturer | No row returned |
 | Public directory | Read unavailable product | No row returned |
 | Anonymous | Query protected tables without signing in | No rows / no access |
+
+## Effective privilege inspection
+
+After applying both SQL files, inspect the actual grants for the `authenticated` role. Do not infer effective access from the migration text alone. Confirm there is no table-level UPDATE grant and that the only column-level UPDATE grants are:
+
+- `manufacturers`: `business_name`, `description`, `general_area`
+- `p2p_requests`: `post_type`, `category`, `description`, `general_area`, `status`
+- `products`: `product_name`, `description`, `price_inr`, `availability`
+
+Also inspect inherited role grants and default privileges. Any unexpected grant is a release blocker.
 
 ## Moderation checks
 
@@ -49,11 +64,12 @@ Use a trusted staging administrator process to approve a manufacturer and produc
 
 ## Important implementation notes
 
-- The current schema restricts ordinary authenticated column updates for owner and moderation fields. Confirm the actual grants in the staging database after applying the SQL.
+- Apply the hardening migration after the base schema. The base schema contains legacy column-level UPDATE grants; the migration explicitly revokes those before granting the reduced allow-list.
+- The timestamp trigger replaces client-supplied `updated_at` on INSERT and UPDATE; clients must not receive direct UPDATE permission for that column.
 - RLS policies are not a substitute for application-level validation, rate limiting, abuse reporting, or server-side moderation.
 - Test both successful and denied operations. A UI hiding a button is not a security test.
 - If any test fails, stop the pilot, preserve the test evidence, fix the policy/grant, and rerun the full matrix.
 
 ## Current status
 
-This is a test plan, not evidence that tests have passed. NOVA ONE currently has no confirmed connected Supabase project, and the schema has not been applied or independently audited.
+This is a test plan, not evidence that tests have passed. The migration is a proposal and has not been applied to a confirmed Supabase staging project. NOVA ONE currently has no confirmed connected Supabase project, and the schema has not been independently audited.
