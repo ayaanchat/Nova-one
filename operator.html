@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827"><meta name="description" content="NOVA ONE operator dashboard for project progress, launch tasks and social publishing preparation.">
+<title>NOVA ONE — Operator Desk</title>
+<style>
+:root{--bg:#091321;--panel:#132238;--line:#29415c;--text:#f4f7fb;--muted:#a7b7cb;--mint:#65e0bd;--blue:#83aaff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#193b5c 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1040px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.brand{font-weight:900;letter-spacing:.14em}.brand span{color:var(--mint)}.status{border:1px solid #3c5c75;color:var(--mint);border-radius:99px;padding:5px 11px;font-size:.75rem}
+h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;margin:42px 0 10px}.muted{color:var(--muted)}.intro{max-width:680px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px}.card{background:linear-gradient(145deg,#172b43,#101d30);border:1px solid var(--line);border-radius:18px;padding:19px}.card h2{font-size:1.15rem;margin:0 0 8px}.links{display:flex;flex-wrap:wrap;gap:9px;margin-top:13px}.link,.btn{display:inline-block;text-decoration:none;border-radius:11px;padding:10px 13px;background:#203b59;color:#fff;border:1px solid #426080;font-weight:700;font-size:.9rem}.btn{background:var(--mint);color:#092019;border:0;cursor:pointer}.task{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.task input{margin-top:5px;accent-color:var(--mint);width:18px;height:18px}.task label{flex:1}.meter{height:8px;background:#263b52;border-radius:9px;overflow:hidden;margin:13px 0}.meter span{display:block;height:100%;width:0;background:var(--mint);transition:width .2s}.copybox{white-space:pre-wrap;background:#0b1727;border:1px solid var(--line);padding:13px;border-radius:12px;color:#e8f1fa;font-size:.92rem}.note{border-left:3px solid var(--mint);padding:10px 13px;background:#102235;color:var(--muted);font-size:.88rem;margin-top:16px}footer{text-align:center;color:var(--muted);font-size:.82rem;padding:28px 0 12px}
+@media(max-width:680px){main{padding:16px}.grid{grid-template-columns:1fr}.top{align-items:flex-start}.card{padding:16px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="brand">NOVA <span>ONE</span></div><span class="status">OPERATOR DESK · PREVIEW</span></header>
+<section class="intro"><h1>One place to<br><span style="color:var(--mint)">move NOVA ONE forward.</span></h1><p class="muted">A simple founder dashboard for project links, launch preparation and approved social publishing. Your accounts and project ownership stay with you.</p></section>
+<section class="grid">
+<article class="card"><h2>Project workspace</h2><p class="muted">Open the source code and operating plan.</p><div class="links"><a class="link" href="https://github.com/ayaanchat/Nova-one" target="_blank" rel="noopener">GitHub repository ↗</a><a class="link" href="./index.html">Open prototype ↗</a><a class="link" href="./docs/ai-operator-blueprint.md">AI operator plan ↗</a></div></article>
+<article class="card"><h2>Social media workspaces</h2><p class="muted">Create and own the official profiles using your own email and phone.</p><div class="links"><a class="link" href="https://www.facebook.com/pages/create/" target="_blank" rel="noopener">Create Facebook Page ↗</a><a class="link" href="https://www.instagram.com/" target="_blank" rel="noopener">Open Instagram ↗</a><a class="link" href="https://x.com/" target="_blank" rel="noopener">Open X ↗</a></div><p class="muted">Suggested handles: @novaone.official · @NOVAONE (availability not checked).</p></article>
+<article class="card"><h2>Launch checklist</h2><p class="muted">Progress is saved only in this browser on this device.</p><div class="meter"><span id="progress"></span></div><p id="count" class="muted" aria-live="polite">0 of 6 completed</p>
+<div id="tasks">
+<div class="task"><input type="checkbox" id="t1"><label for="t1">Review the mobile prototype</label></div>
+<div class="task"><input type="checkbox" id="t2"><label for="t2">Create and secure Facebook Page</label></div>
+<div class="task"><input type="checkbox" id="t3"><label for="t3">Create and secure Instagram profile</label></div>
+<div class="task"><input type="checkbox" id="t4"><label for="t4">Create and secure X profile</label></div>
+<div class="task"><input type="checkbox" id="t5"><label for="t5">Choose the first pilot area and category</label></div>
+<div class="task"><input type="checkbox" id="t6"><label for="t6">Set up and test a secure backend before public sign-ups</label></div>
+</div></article>
+<article class="card"><h2>First social launch post</h2><div class="copybox" id="post">Welcome to NOVA ONE! 🌍
+
+One Window. Many Possibilities.
+
+We are building a people-first platform to make it easier to discover everyday services, connect directly with manufacturers, and find useful opportunities.
+
+Our principles:
+• Affordable access
+• Direct connections
+• Fair opportunities
+• Respectful partnerships
+
+We are at the beginning of this journey. Follow along as we build NOVA ONE step by step.
+
+#NOVAONE #PeopleFirst #DigitalIndia #Innovation</div><div class="links"><button class="btn" id="copy">Copy launch post</button></div><p id="copyStatus" class="muted" aria-live="polite"></p></article>
+</section>
+<div class="note"><strong>Important:</strong> This is a dashboard preview, not a connected social-media control panel. It does not log in, publish posts, read messages, or transmit checklist data. Live integrations need official permissions and secure backend work. Do not share passwords or OTPs.</div>
+<footer>© NOVA ONE · Founder-owned project · One Window. Many Possibilities.</footer>
+</main>
+<script>
+const ids=["t1","t2","t3","t4","t5","t6"];
+function refresh(){let done=0;ids.forEach(id=>{const el=document.getElementById(id);el.checked=localStorage.getItem("nova-one-"+id)==="1";if(el.checked)done++;});document.getElementById("progress").style.width=(done/ids.length*100)+"%";document.getElementById("count").textContent=done+" of "+ids.length+" completed";}
+ids.forEach(id=>document.getElementById(id).addEventListener("change",e=>{localStorage.setItem("nova-one-"+id,e.target.checked?"1":"0");refresh();}));
+document.getElementById("copy").addEventListener("click",async()=>{const text=document.getElementById("post").innerText;try{await navigator.clipboard.writeText(text);document.getElementById("copyStatus").textContent="Launch post copied."; }catch(e){document.getElementById("copyStatus").textContent="Copy is unavailable in this browser. Select the post text and copy it manually."; }});
+refresh();
+</script></body></html>
