@@ -28,7 +28,7 @@ The intended model is **Direct connection + Third-party platforms**:
 - Direct connection: enable people to discover and contact one another for appropriate requests.
 - Third-party platforms: connect to external services only through their permitted APIs, affiliate programs, or approved partner routes.
 
-## Next development milestones
+## Backend foundation draft\n\nA proposed Supabase/PostgreSQL schema and security-first backend plan are available in [database/schema.sql](./database/schema.sql) and [docs/backend-blueprint.md](./docs/backend-blueprint.md). These are un-deployed starter files; no backend service or user accounts are connected yet.\n\n## Next development milestones
 
 1. Validate the prototype on mobile.
 2. Choose one launch use case and one initial geography.
