@@ -18,6 +18,6 @@
 <p><a href="./docs/manufacturer-onboarding.md">निर्माता जाँच और जुड़ने के नियम पढ़ें</a></p>
 <p><a href="./index.html">← NOVA ONE पर वापस जाएँ</a> · <a href="./docs/business-model.md">बिजनेस मॉडल पढ़ें</a></p>
 </main><script>
-document.getElementById('interest').addEventListener('submit',e=>{e.preventDefault();const d={business:document.getElementById('business').value.trim(),type:document.getElementById('type').value,area:document.getElementById('area').value.trim(),products:document.getElementById('products').value.trim()};document.getElementById('status').textContent='केवल स्थानीय पूर्वावलोकन — '+d.business+' · '+d.type+' · '+d.area+'. Nothing was sent or saved.';});
+document.getElementById('interest').addEventListener('submit',e=>{e.preventDefault();const d={business:document.getElementById('business').value.trim(),type:document.getElementById('type').value,area:document.getElementById('area').value.trim(),products:document.getElementById('products').value.trim()};document.getElementById('status').textContent='केवल स्थानीय पूर्वावलोकन — '+d.business+' · '+d.type+' · '+d.area+'. कुछ भी भेजा या सेव नहीं हुआ।';});
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}
 </script></body></html>
