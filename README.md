@@ -6,7 +6,7 @@ NOVA ONE is an early-stage, mobile-first concept for bringing everyday services 
 
 ## Current prototype
 
-The first front-end prototype is available in [index.html](./index.html), with the P2P concept at [connect.html](./connect.html) the manufacturer concept at [manufacturers.html](./manufacturers.html), and product listing preview at [products.html](./products.html).
+The first front-end prototype is available in [index.html](./index.html), with the P2P concept at [connect.html](./connect.html), the manufacturer concept at [manufacturers.html](./manufacturers.html), and product listing preview at [products.html](./products.html).
 
 It includes:
 - A responsive mobile-first landing page.
@@ -37,7 +37,12 @@ NOVA ONE is designed to prioritise customer value, fair manufacturer access, and
 
 ## Backend foundation draft
 
-A proposed Supabase/PostgreSQL schema and security-first backend plan are available in [database/schema.sql](./database/schema.sql) and [docs/backend-blueprint.md](./docs/backend-blueprint.md). The draft now includes manufacturer and product tables with owner-scoped policies and approval gates. These files are not deployed; no backend service or user accounts are connected yet.
+A proposed Supabase/PostgreSQL schema and security-first backend plan are available in [database/schema.sql](./database/schema.sql) and [docs/backend-blueprint.md](./docs/backend-blueprint.md). The draft includes manufacturer and product tables with owner-scoped policies and approval gates. These files are not deployed; no backend service or user accounts are connected yet.
+
+## Pilot and security preparation
+
+- [docs/pilot-operations.md](./docs/pilot-operations.md): manual manufacturer onboarding, product review, reporting, privacy rules, and a go-live checklist.
+- [docs/security-test-plan.md](./docs/security-test-plan.md): two-account RLS test matrix and moderation checks. This is a plan only; no tests have been run against a live Supabase project.
 
 ## Next development milestones
 
