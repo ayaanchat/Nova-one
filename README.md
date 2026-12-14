@@ -25,6 +25,10 @@ It includes:
 
 This is a front-end prototype only. Serve it over HTTPS (for example, GitHub Pages) to enable service workers and install prompts in supported browsers. It does **not** yet connect to Ola, Uber, Rapido, food delivery or shopping providers, payment gateways, or real P2P users. The P2P safety check is only a basic browser-side demo filter, not a security system or moderation service. No request form data is transmitted or stored. Live integrations will require provider approval/API access, backend services, privacy and security controls, and user-safety workflows.
 
+## Core platform workflows
+
+The user roles, customer/manufacturer/P2P journeys, enquiry consent, provider hand-off rules, conceptual API boundaries, and MVP sequence are documented in [docs/core-platform-workflows.md](./docs/core-platform-workflows.md). This is a specification only; the workflows and API routes are not live.
+
 ## Global-first architecture
 
 The global-ready product direction, regional configuration model, provider-adapter rules, and rollout gates are documented in [docs/global-first-architecture.md](./docs/global-first-architecture.md). NOVA ONE is designed without a single-geography lock-in, while real-world services must still pass local coverage, legal, safety, and support checks before activation.
