@@ -6,7 +6,7 @@ NOVA ONE is an early-stage, mobile-first concept for bringing everyday services 
 
 ## Current prototype
 
-The first front-end prototype is available in [index.html](./index.html), with the P2P concept at [connect.html](./connect.html) and the manufacturer concept at [manufacturers.html](./manufacturers.html).
+The first front-end prototype is available in [index.html](./index.html), with the P2P concept at [connect.html](./connect.html) the manufacturer concept at [manufacturers.html](./manufacturers.html), and product listing preview at [products.html](./products.html).
 
 It includes:
 - A responsive mobile-first landing page.
@@ -15,6 +15,7 @@ It includes:
 - A local-only demo request form.
 - A separate P2P concept page for requesting help or offering a service.
 - A Manufacturer Direct concept page with a local-only listing preview.
+- A Hindi mobile-first product listing preview with price and availability fields; it does not submit or save data.
 - A public-first business policy proposal in [docs/business-model.md](./docs/business-model.md), including a proposed free basic pilot listing and 0% NOVA ONE commission on direct enquiries.
 - A basic client-side safety check that blocks common contact/account details and requires acknowledgement before showing a P2P preview.
 - A web app manifest and SVG app icon for installability on supported browsers.
@@ -44,7 +45,7 @@ A proposed Supabase/PostgreSQL schema and security-first backend plan are availa
 2. Choose one launch use case and one initial geography.
 3. Create and test a Supabase project and row-level security policies.
 4. Build secure sign-in and a moderation workflow.
-5. Connect manufacturer registration and product listing forms.
+5. Connect manufacturer registration and product listing forms to authenticated backend APIs after testing.
 6. Pilot with a small, manually verified local manufacturer group.
 7. Integrate one approved service provider only after the core pilot is safe and reliable.
 
