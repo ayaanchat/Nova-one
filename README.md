@@ -25,6 +25,10 @@ It includes:
 
 This is a front-end prototype only. Serve it over HTTPS (for example, GitHub Pages) to enable service workers and install prompts in supported browsers. It does **not** yet connect to Ola, Uber, Rapido, food delivery or shopping providers, payment gateways, or real P2P users. The P2P safety check is only a basic browser-side demo filter, not a security system or moderation service. No request form data is transmitted or stored. Live integrations will require provider approval/API access, backend services, privacy and security controls, and user-safety workflows.
 
+## Global-first architecture
+
+The global-ready product direction, regional configuration model, provider-adapter rules, and rollout gates are documented in [docs/global-first-architecture.md](./docs/global-first-architecture.md). NOVA ONE is designed without a single-geography lock-in, while real-world services must still pass local coverage, legal, safety, and support checks before activation.
+
 ## Product direction
 
 The intended model is **Direct connection + Third-party platforms**:
@@ -51,7 +55,7 @@ A proposed Supabase/PostgreSQL schema and security-first backend plan are availa
 ## Next development milestones
 
 1. Validate the prototype on mobile.
-2. Choose one launch use case and one initial geography.
+2. Validate the core journeys remotely; activate each real-world service area only after its provider, legal, safety, and support checks pass.
 3. Create and test a Supabase project and row-level security policies.
 4. Build secure sign-in and a moderation workflow.
 5. Connect manufacturer registration and product listing forms to authenticated backend APIs after testing.
