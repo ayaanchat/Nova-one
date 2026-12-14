@@ -1,1 +1,38 @@
-# Nova-one
+# NOVA ONE
+
+**One window. Many possibilities.**
+
+NOVA ONE is an early-stage, mobile-first concept for bringing everyday services and person-to-person connections into one simple starting point.
+
+## Current prototype
+
+The first front-end prototype is available in [index.html](./index.html).
+
+It includes:
+- A responsive mobile-first landing page.
+- Service categories for mobility, food, shopping, P2P connections, and daily help.
+- Basic category filtering and keyword search.
+- A local-only demo request form.
+
+## Important status
+
+This is a front-end prototype only. It does **not** yet connect to Ola, Uber, Rapido, food delivery or shopping providers, payment gateways, or real P2P users. No request form data is transmitted or stored. Live integrations will require provider approval/API access, backend services, privacy and security controls, and user-safety workflows.
+
+## Product direction
+
+The intended model is **Direct connection + Third-party platforms**:
+- Direct connection: enable people to discover and contact one another for appropriate requests.
+- Third-party platforms: connect to external services only through their permitted APIs, affiliate programs, or approved partner routes.
+
+## Next development milestones
+
+1. Validate the prototype on mobile.
+2. Choose one launch use case and one initial geography.
+3. Design secure sign-in, consent, and request management.
+4. Build a small backend and database.
+5. Integrate one approved service provider.
+6. Test privacy, safety, reliability, and operating costs before public launch.
+
+## Ownership
+
+This repository is maintained under the GitHub account that owns `ayaanchat/Nova-one`.
