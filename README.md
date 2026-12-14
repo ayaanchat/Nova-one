@@ -15,7 +15,7 @@ It includes:
 - A local-only demo request form.
 - A separate P2P concept page for requesting help or offering a service.
 - A Manufacturer Direct concept page with a local-only listing preview.
-- A public-first business policy proposal in [docs/business-model.md](./docs/business-model.md), including a free basic pilot listing and 0% NOVA ONE commission on direct enquiries.
+- A public-first business policy proposal in [docs/business-model.md](./docs/business-model.md), including a proposed free basic pilot listing and 0% NOVA ONE commission on direct enquiries.
 - A basic client-side safety check that blocks common contact/account details and requires acknowledgement before showing a P2P preview.
 - A web app manifest and SVG app icon for installability on supported browsers.
 - A service worker that caches the app shell for basic offline reopening.
@@ -34,14 +34,19 @@ The intended model is **Direct connection + Third-party platforms**:
 
 NOVA ONE is designed to prioritise customer value, fair manufacturer access, and respectful third-party partnerships. The proposed pilot keeps basic customer access and manufacturer listings free, charges no NOVA ONE commission on direct manufacturer enquiries, and permits third-party referral fees only where authorised and disclosed. This is a policy proposal, not an active marketplace or a promise about third-party prices.
 
-## Backend foundation draft\n\nA proposed Supabase/PostgreSQL schema and security-first backend plan are available in [database/schema.sql](./database/schema.sql) and [docs/backend-blueprint.md](./docs/backend-blueprint.md). These are un-deployed starter files; no backend service or user accounts are connected yet.\n\n## Next development milestones
+## Backend foundation draft
+
+A proposed Supabase/PostgreSQL schema and security-first backend plan are available in [database/schema.sql](./database/schema.sql) and [docs/backend-blueprint.md](./docs/backend-blueprint.md). The draft now includes manufacturer and product tables with owner-scoped policies and approval gates. These files are not deployed; no backend service or user accounts are connected yet.
+
+## Next development milestones
 
 1. Validate the prototype on mobile.
 2. Choose one launch use case and one initial geography.
-3. Design secure sign-in, consent, and request management.
-4. Build a small backend and database.
-5. Integrate one approved service provider.
-6. Test privacy, safety, reliability, and operating costs before public launch.
+3. Create and test a Supabase project and row-level security policies.
+4. Build secure sign-in and a moderation workflow.
+5. Connect manufacturer registration and product listing forms.
+6. Pilot with a small, manually verified local manufacturer group.
+7. Integrate one approved service provider only after the core pilot is safe and reliable.
 
 ## Ownership
 
