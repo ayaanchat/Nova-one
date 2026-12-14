@@ -1,43 +1,47 @@
 <!doctype html>
-<html lang="en">
+<html lang="hi">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827"><meta name="description" content="NOVA ONE brings everyday services and people connections into one simple starting point."><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><title>NOVA ONE — One window. Many possibilities.</title>
-<style>
-:root{--bg:#0b1220;--panel:#121d30;--muted:#9aabc2;--text:#f4f7fb;--line:#26364d;--accent:#65e0bd;--blue:#7ba7ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#1a3450 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}button,input,select{font:inherit}.wrap{max-width:1080px;margin:auto;padding:22px}.top{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:850;letter-spacing:.16em;font-size:1.1rem}.brand span{color:var(--accent)}.pill{border:1px solid #35506a;color:var(--accent);border-radius:99px;padding:6px 12px;font-size:.78rem}.hero{padding:56px 0 34px;max-width:720px}.eyebrow{color:var(--accent);font-size:.78rem;letter-spacing:.18em;font-weight:700}.hero h1{font-size:clamp(2.5rem,7vw,4.8rem);line-height:1.02;margin:14px 0}.hero p,.muted{color:var(--muted)}.hero p{font-size:1.08rem;max-width:600px}.search{display:flex;gap:10px;margin-top:24px;max-width:650px}.search input{flex:1;min-width:0;background:#111e31;border:1px solid var(--line);border-radius:13px;padding:14px;color:white}.btn{border:0;border-radius:13px;padding:13px 18px;background:var(--accent);color:#082019;font-weight:750;cursor:pointer}.btn.secondary{background:#243751;color:white;border:1px solid #38506b}.section-head{display:flex;align-items:end;justify-content:space-between;margin:28px 0 14px}.section-head h2{margin:0;font-size:1.35rem}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}.tile,.panel{background:linear-gradient(145deg,#17253a,#111b2c);border:1px solid var(--line);border-radius:18px;padding:18px}.tile{cursor:pointer;text-align:left;color:inherit;transition:.18s}.tile:hover,.tile.active{border-color:var(--accent);transform:translateY(-2px)}.emoji{font-size:1.65rem}.tile strong{display:block;margin:8px 0 2px}.tile small{color:var(--muted)}.panel{margin-top:20px}.panel h2{margin:0 0 6px}.service-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:13px 0;border-top:1px solid var(--line)}.service-row:first-of-type{margin-top:12px}.service-row p{margin:2px 0;color:var(--muted);font-size:.88rem}.tag{font-size:.72rem;color:var(--blue);border:1px solid #344d72;padding:4px 8px;border-radius:99px;white-space:nowrap}.notice{font-size:.84rem;color:var(--muted);margin-top:18px;padding:13px;border-left:3px solid var(--accent);background:#101e2d}.form{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.form input,.form select{width:100%;background:#0d1727;border:1px solid var(--line);border-radius:11px;padding:12px;color:white}.form .wide{grid-column:1/-1}.status{color:var(--accent);min-height:24px;margin-top:10px}footer{padding:35px 0 15px;color:var(--muted);font-size:.82rem;text-align:center}@media(max-width:680px){.wrap{padding:17px}.hero{padding:42px 0 24px}.grid{grid-template-columns:repeat(2,1fr)}.search{flex-direction:column}.form{grid-template-columns:1fr}.form .wide{grid-column:auto}.service-row{align-items:flex-start}.section-head{align-items:flex-start;flex-direction:column;gap:4px}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="NOVA ONE — रोज़मर्रा की सेवाएँ, निर्माता और लोगों से जुड़ने का एक सरल मंच।">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./assets/site.css">
+  <title>NOVA ONE — हर ज़रूरत, एक जगह</title>
 </head>
-<body><main class="wrap">
-<header class="top"><div class="brand">NOVA <span>ONE</span></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><a href="./operator.html" style="color:var(--accent);text-decoration:none;font-weight:700;font-size:.85rem">Operator Desk ↗</a><div class="pill">EARLY PROTOTYPE</div></div></header>
-<section class="hero"><div class="eyebrow">ONE WINDOW. MANY POSSIBILITIES.</div><h1>Your everyday world,<br><span style="color:var(--accent)">in one place.</span></h1><p>Explore everyday services, connect with people, and discover useful platforms — through one simple starting point.</p><div class="search"><input id="search" placeholder="What do you need today?"><button class="btn" onclick="searchServices()">Explore services</button></div></section>
-<div class="section-head"><h2>Explore categories</h2><span class="muted">Choose what you need</span></div>
-<section class="grid" id="categories">
-<button class="tile active" data-cat="all"><span class="emoji">✨</span><strong>All services</strong><small>Everything in one view</small></button>
-<button class="tile" data-cat="mobility"><span class="emoji">🚕</span><strong>Mobility</strong><small>Rides and travel</small></button>
-<button class="tile" data-cat="food"><span class="emoji">🍽️</span><strong>Food & delivery</strong><small>Meals and essentials</small></button>
-<button class="tile" data-cat="shopping"><span class="emoji">🛍️</span><strong>Shopping</strong><small>Discover online stores</small></button>
-<button class="tile" data-cat="people"><span class="emoji">🤝</span><strong>People connect</strong><small>Person-to-person requests</small></button>
-<button class="tile" data-cat="daily"><span class="emoji">🧰</span><strong>Daily help</strong><small>Useful everyday needs</small></button>
-</section>
-<section class="panel"><h2 id="listTitle">Popular starting points</h2><div id="services">
-<div class="service-row" data-cat="mobility"><div><strong>Ride services</strong><p>Find a ride provider for your journey.</p></div><span class="tag">Mobility</span></div>
-<div class="service-row" data-cat="food"><div><strong>Food delivery</strong><p>Explore meal and delivery options.</p></div><span class="tag">Food</span></div>
-<div class="service-row" data-cat="shopping"><div><strong>Online shopping</strong><p>Browse shopping platforms in one place.</p></div><span class="tag">Shopping</span></div>
-<div class="service-row" data-cat="people"><div><strong>Community request</strong><p>Describe a task and connect directly with another person.</p></div><span class="tag">P2P concept</span></div>
-<div class="service-row" data-cat="daily"><div><strong>Everyday assistance</strong><p>Share what you need help with.</p></div><span class="tag">Daily help</span></div>
-</div></section>
-<section class="panel"><h2>Manufacturer Direct</h2><p class="muted">Help local manufacturers reach customers directly, with a free basic listing planned for the pilot and no NOVA ONE commission on direct enquiries.</p><a class="btn secondary" href="./manufacturers.html" style="display:inline-block;text-decoration:none">Explore Manufacturer Direct</a> <a class="btn secondary" href="./products.html" style="display:inline-block;text-decoration:none">Add a product (demo)</a></section>
-<section class="panel"><h2>Connect directly with people</h2><p class="muted">Explore the person-to-person (P2P) concept: post a task or offer help. This is a demo flow, not a live marketplace.</p><a class="btn secondary" href="./connect.html" style="display:inline-block;text-decoration:none">Open P2P demo</a></section>
-<section class="panel"><h2>Try a NOVA ONE request</h2><p class="muted">This demo records your request on this page only. It does not send it to a provider or another user.</p>
-<form class="form" id="requestForm"><input id="name" placeholder="Your name" required><select id="kind"><option>Ride / transport</option><option>Food / delivery</option><option>Shopping</option><option>Connect with a person</option><option>Daily assistance</option></select><input class="wide" id="details" placeholder="Briefly describe what you need" required><button class="btn wide" type="submit">Create demo request</button></form><div class="status" id="status" aria-live="polite"></div></section>
-<div class="notice"><strong>Prototype transparency:</strong> NOVA ONE is currently a front-end concept. Live Ola/Uber/Rapido, food, shopping, payments, identity checks, and real-time P2P integrations are not connected yet. Provider access and user safety checks will be required before launch.</div>
-<footer>© NOVA ONE · Built as an early concept prototype · Your project, your ownership.</footer>
-</main>
-<script>
-const tiles=[...document.querySelectorAll('.tile')], rows=[...document.querySelectorAll('.service-row')];
-function filter(cat){tiles.forEach(t=>t.classList.toggle('active',t.dataset.cat===cat));rows.forEach(r=>r.hidden=cat!=='all'&&r.dataset.cat!==cat);document.getElementById('listTitle').textContent=cat==='all'?'Popular starting points':'Explore '+cat+' services'}
-tiles.forEach(t=>t.addEventListener('click',()=>filter(t.dataset.cat)));
-function searchServices(){const q=document.getElementById('search').value.toLowerCase();let shown=0;rows.forEach(r=>{const yes=r.innerText.toLowerCase().includes(q);r.hidden=!yes;shown+=yes?1:0});document.getElementById('listTitle').textContent=q?'Search results ('+shown+')':'Popular starting points'}
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}\ndocument.getElementById('requestForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('status').textContent='Demo request created locally. No information was sent or stored.';e.target.reset()});
-</script></body></html>
+<body>
+  <a class="skip-link" href="#main">मुख्य सामग्री पर जाएँ</a>
+  <header class="site-header"><div class="container nav-wrap">
+    <a class="brand" href="./" aria-label="NOVA ONE होम"><span class="brand-mark">N</span><span>NOVA <b>ONE</b></span></a>
+    <nav class="main-nav" aria-label="मुख्य नेविगेशन"><a href="#services">सेवाएँ</a><a href="#manufacturers">निर्माता</a><a href="#how">कैसे काम करता है</a></nav>
+    <a class="nav-cta" href="./manufacturers.html">निर्माता जुड़ें <span aria-hidden="true">↗</span></a>
+  </div></header>
+  <main id="main">
+    <section class="hero"><div class="container hero-grid">
+      <div class="hero-copy"><p class="eyebrow"><span class="eyebrow-dot"></span> एक मंच · कई संभावनाएँ</p>
+        <h1>आपकी रोज़मर्रा की दुनिया,<br><span>अब एक जगह।</span></h1>
+        <p class="hero-lead">ज़रूरी सेवाएँ खोजें, सीधे निर्माताओं तक पहुँचें और लोगों से जुड़ें — सरल, पारदर्शी और आपके फायदे को ध्यान में रखकर।</p>
+        <div class="hero-actions"><a class="button button-primary" href="#services">सेवाएँ देखें <span aria-hidden="true">→</span></a><a class="button button-quiet" href="./connect.html">लोगों से जुड़ें</a></div>
+        <div class="hero-note"><span class="note-check">✓</span> ग्राहक और छोटे निर्माताओं को प्राथमिकता</div>
+      </div>
+      <div class="hero-art" aria-label="NOVA ONE सेवाओं का चित्रात्मक परिचय"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit-core"><span class="core-star">✦</span><strong>NOVA<br>ONE</strong><small>ONE WINDOW</small></div><div class="float-card float-top"><span class="float-icon">🚕</span><span><b>यात्रा</b><small>आसान शुरुआत</small></span></div><div class="float-card float-right"><span class="float-icon">🛍️</span><span><b>खरीदारी</b><small>विकल्प एक जगह</small></span></div><div class="float-card float-bottom"><span class="float-icon">🤝</span><span><b>सीधा संपर्क</b><small>लोगों से जुड़ें</small></span></div><span class="spark spark-a">✳</span><span class="spark spark-b">✦</span></div>
+    </div></section>
+    <section class="search-section" aria-label="सेवा खोजें"><div class="container search-panel"><div><p class="search-kicker">आपको क्या चाहिए?</p><h2>अपनी ज़रूरत खोजें</h2></div><form id="serviceSearch" class="search-form" role="search"><label class="sr-only" for="searchInput">सेवा का नाम लिखें</label><span class="search-symbol" aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="जैसे — यात्रा, खाना, खरीदारी..." autocomplete="off"><button class="button button-primary" type="submit">खोजें</button></form></div></section>
+    <section class="section container" id="services"><div class="section-heading"><div><p class="eyebrow">अपनी ज़रूरत चुनें</p><h2>एक जगह, कई सुविधाएँ</h2></div><p class="section-sub">शुरुआत अपनी पसंद की श्रेणी से करें।</p></div>
+      <div class="category-grid" id="categoryGrid">
+        <a class="category-card" data-search="यात्रा टैक्सी राइड mobility" href="#service-list"><span class="category-icon icon-mint">🚕</span><span class="category-title">यात्रा और मोबिलिटी</span><span class="category-desc">राइड और यात्रा के विकल्प</span><span class="card-arrow">↗</span></a>
+        <a class="category-card" data-search="खाना फूड डिलीवरी food" href="#service-list"><span class="category-icon icon-peach">🍲</span><span class="category-title">खाना और डिलीवरी</span><span class="category-desc">भोजन और रोज़मर्रा की चीज़ें</span><span class="card-arrow">↗</span></a>
+        <a class="category-card" data-search="खरीदारी शॉपिंग उत्पाद shopping" href="./products.html"><span class="category-icon icon-lilac">🛍️</span><span class="category-title">खरीदारी</span><span class="category-desc">उत्पाद और ऑनलाइन स्टोर</span><span class="card-arrow">↗</span></a>
+        <a class="category-card" data-search="निर्माता फैक्ट्री मैन्युफैक्चरर manufacturer" href="./manufacturers.html"><span class="category-icon icon-blue">🏭</span><span class="category-title">निर्माता से सीधे</span><span class="category-desc">स्थानीय निर्माताओं से संपर्क</span><span class="card-arrow">↗</span></a>
+        <a class="category-card" data-search="लोग मदद काम p2p connect" href="./connect.html"><span class="category-icon icon-yellow">🤝</span><span class="category-title">लोगों से जुड़ें</span><span class="category-desc">मदद माँगें या मदद दें</span><span class="card-arrow">↗</span></a>
+        <a class="category-card" data-search="दैनिक सुविधा सहायता daily help" href="#service-list"><span class="category-icon icon-mint">🧰</span><span class="category-title">दैनिक सहायता</span><span class="category-desc">आसपास की उपयोगी सेवाएँ</span><span class="card-arrow">↗</span></a>
+      </div><p id="searchStatus" class="search-status" aria-live="polite"></p>
+    </section>
+    <section class="manufacturer-section" id="manufacturers"><div class="container manufacturer-grid"><div class="manufacturer-art"><div class="factory-icon">🏭</div><div class="art-label">MADE DIRECT</div><div class="art-line"></div><span class="art-spark">✦</span></div><div class="manufacturer-copy"><p class="eyebrow">निर्माता पहले</p><h2>बिचौलियों से आगे,<br><span>सीधा जुड़ाव।</span></h2><p>स्थानीय और छोटे निर्माताओं को ग्राहकों तक पहुँचने का आसान रास्ता। हमारा प्रस्ताव है कि शुरुआती पायलट में बेसिक लिस्टिंग मुफ्त रहे और सीधे enquiry पर NOVA ONE कमीशन न ले।</p><a class="button button-primary" href="./manufacturers.html">निर्माता के रूप में जुड़ें <span aria-hidden="true">→</span></a></div></div></section>
+    <section class="section container" id="how"><div class="section-heading"><div><p class="eyebrow">सरल शुरुआत</p><h2>NOVA ONE कैसे काम करेगा?</h2></div><p class="section-sub">पहले उपयोगी सुविधाएँ, फिर सुरक्षित विस्तार।</p></div><div class="steps-grid"><article class="step-card"><span class="step-number">01</span><h3>अपनी ज़रूरत चुनें</h3><p>सेवा, उत्पाद या किसी व्यक्ति से जुड़ने का विकल्प चुनें।</p></article><article class="step-card"><span class="step-number">02</span><h3>उपलब्ध विकल्प देखें</h3><p>जहाँ अनुमति हो, अधिकृत पार्टनर या सीधे निर्माता के विकल्प देखें।</p></article><article class="step-card"><span class="step-number">03</span><h3>सोच-समझकर आगे बढ़ें</h3><p>कीमत, शर्तें और जानकारी देखकर अपनी पसंद से आगे बढ़ें।</p></article></div></section>
+    <section class="closing-section"><div class="container closing-inner"><div><p class="eyebrow">NOVA ONE · PUBLIC FIRST</p><h2>तकनीक का फायदा<br>लोगों तक पहुँचे।</h2><p>कम अनावश्यक खर्च, उचित विकल्प और भरोसेमंद जुड़ाव — यही हमारी दिशा है।</p></div><a class="button button-light" href="./connect.html">NOVA ONE देखें <span aria-hidden="true">→</span></a></div></section>
+  </main>
+  <footer class="site-footer"><div class="container footer-top"><a class="brand footer-brand" href="./"><span class="brand-mark">N</span><span>NOVA <b>ONE</b></span></a><div class="footer-links"><a href="./manufacturers.html">निर्माता</a><a href="./products.html">उत्पाद डेमो</a><a href="./connect.html">P2P डेमो</a><a href="./operator.html">ऑपरेटर डेस्क</a></div></div><div class="container footer-bottom"><span>© NOVA ONE · आपका प्रोजेक्ट, आपका स्वामित्व।</span><span>अभी शुरुआती प्रोटोटाइप</span></div><div class="container prototype-note"><strong>पारदर्शिता:</strong> यह वेबसाइट अभी फ्रंट-एंड प्रोटोटाइप है। Ola/Uber/Rapido, भोजन या शॉपिंग पार्टनर, भुगतान, वास्तविक यूज़र अकाउंट और लाइव P2P सेवाएँ अभी जुड़ी नहीं हैं। किसी भी बाहरी सेवा को केवल उसकी आधिकारिक अनुमति और सुरक्षित तकनीकी व्यवस्था के बाद जोड़ा जाएगा।</div></footer>
+  <script src="./assets/site.js" defer></script>
+</body></html>
