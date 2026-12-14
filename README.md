@@ -35,6 +35,10 @@ The intended model is **Direct connection + Third-party platforms**:
 
 NOVA ONE is designed to prioritise customer value, fair manufacturer access, and respectful third-party partnerships. The proposed pilot keeps basic customer access and manufacturer listings free, charges no NOVA ONE commission on direct manufacturer enquiries, and permits third-party referral fees only where authorised and disclosed. This is a policy proposal, not an active marketplace or a promise about third-party prices.
 
+## AI operator and connected apps
+
+The operating plan for using ChatGPT as NOVA ONE's AI-assisted operations desk is in [docs/ai-operator-blueprint.md](./docs/ai-operator-blueprint.md). It defines what can be drafted or coordinated, which actions need the owner's approval, how official app connections should be secured, and the phased path toward social media and service integrations. It does not claim that external accounts are already connected.
+
 ## Backend foundation draft
 
 A proposed Supabase/PostgreSQL schema and security-first backend plan are available in [database/schema.sql](./database/schema.sql) and [docs/backend-blueprint.md](./docs/backend-blueprint.md). The draft includes manufacturer and product tables with owner-scoped policies and approval gates. These files are not deployed; no backend service or user accounts are connected yet.
