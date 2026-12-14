@@ -42,3 +42,6 @@ This SQL does not create an admin panel or a trusted approval process. Do not ex
 
 ## Current limitations
 This is a starter SQL and design document only. It has not been run against Supabase, security-audited, or deployed. The P2P and manufacturer pages remain local-only previews. There is no real sign-in, cross-user matching, product catalogue, messaging, notifications, payment, or provider integration active.
+## Global catalogue migration draft
+
+`database/migrations/001_global_catalog_fields.sql` is an additive, un-deployed draft that introduces optional country/region fields and amount/currency fields while preserving the legacy `price_inr` column for compatibility. It intentionally does not assume a user's country. Review and test it in a disposable database before any application; server validation, UI currency display, RLS tests, and a later legacy-column retirement plan are still required.
