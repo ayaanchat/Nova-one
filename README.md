@@ -6,19 +6,21 @@ NOVA ONE is an early-stage, mobile-first concept for bringing everyday services 
 
 ## Current prototype
 
-The first front-end prototype is available in [index.html](./index.html).
+The first front-end prototype is available in [index.html](./index.html), with the P2P concept at [connect.html](./connect.html).
 
 It includes:
 - A responsive mobile-first landing page.
 - Service categories for mobility, food, shopping, P2P connections, and daily help.
 - Basic category filtering and keyword search.
 - A local-only demo request form.
+- A separate P2P concept page for requesting help or offering a service.
+- A basic client-side safety check that blocks common contact/account details and requires acknowledgement before showing a P2P preview.
 - A web app manifest and SVG app icon for installability on supported browsers.
 - A service worker that caches the app shell for basic offline reopening.
 
 ## Important status
 
-This is a front-end prototype only. Serve it over HTTPS (for example, GitHub Pages) to enable service workers and install prompts in supported browsers. It does **not** yet connect to Ola, Uber, Rapido, food delivery or shopping providers, payment gateways, or real P2P users. No request form data is transmitted or stored. Live integrations will require provider approval/API access, backend services, privacy and security controls, and user-safety workflows.
+This is a front-end prototype only. Serve it over HTTPS (for example, GitHub Pages) to enable service workers and install prompts in supported browsers. It does **not** yet connect to Ola, Uber, Rapido, food delivery or shopping providers, payment gateways, or real P2P users. The P2P safety check is only a basic browser-side demo filter, not a security system or moderation service. No request form data is transmitted or stored. Live integrations will require provider approval/API access, backend services, privacy and security controls, and user-safety workflows.
 
 ## Product direction
 
