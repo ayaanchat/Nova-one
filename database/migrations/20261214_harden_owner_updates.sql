@@ -5,7 +5,7 @@
 -- 1) Operators retain control of manufacturer.status. Ordinary owners cannot
 --    reactivate a listing that an operator has disabled.
 -- 2) Clients cannot forge updated_at on P2P, manufacturer, or product rows.
---    A trigger supplies the timestamp for every update instead.
+--    A trigger supplies the timestamp on insert and update.
 --
 -- Note: removing owner UPDATE access to manufacturers.status also means the
 -- owner cannot pause their own listing through this column. If that feature is
@@ -24,7 +24,7 @@ revoke update (updated_at)
   from authenticated;
 
 -- SECURITY INVOKER is intentional: the trigger only stamps the row being
--- updated and does not grant callers any additional table privileges.
+-- written and does not grant callers any additional table privileges.
 create or replace function public.set_updated_at()
 returns trigger
 language plpgsql
@@ -39,24 +39,25 @@ $$;
 
 drop trigger if exists p2p_requests_set_updated_at on public.p2p_requests;
 create trigger p2p_requests_set_updated_at
-before update on public.p2p_requests
+before insert or update on public.p2p_requests
 for each row execute function public.set_updated_at();
 
 drop trigger if exists manufacturers_set_updated_at on public.manufacturers;
 create trigger manufacturers_set_updated_at
-before update on public.manufacturers
+before insert or update on public.manufacturers
 for each row execute function public.set_updated_at();
 
 drop trigger if exists products_set_updated_at on public.products;
 create trigger products_set_updated_at
-before update on public.products
+before insert or update on public.products
 for each row execute function public.set_updated_at();
 
 -- STAGING VERIFICATION REQUIRED (run as authenticated client accounts):
 -- A. Operator disables an approved manufacturer; its owner attempts
 --    UPDATE status='active'. Expect a permission error / no successful update.
--- B. Owner updates allowed business fields; updated_at advances automatically.
--- C. Repeat timestamp test for P2P and products.
+-- B. Owner updates allowed business fields; updated_at is set by the database.
+-- C. Attempt to supply a forged updated_at on INSERT and UPDATE for all three
+--    tables; the stored timestamp must be database-generated.
 -- D. Confirm approved directory visibility remains blocked for inactive
 --    manufacturers and their products.
 -- E. Inspect effective table/column grants; verify no inherited table-level
