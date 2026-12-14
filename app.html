@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f8f2"><meta name="description" content="NOVA ONE मोबाइल ऐप अनुभव — सेवाएँ, निर्माता और सीधे संपर्क का डेमो।">
+<link rel="manifest" href="./app.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./assets/app.css">
+<title>NOVA ONE ऐप — मोबाइल डेमो</title>
+</head>
+<body>
+<div class="app-shell">
+<header class="topbar"><a class="brand" href="./index.html" aria-label="NOVA ONE होम"><span class="brand-icon">N</span><span>NOVA <b>ONE</b><small>सब कुछ एक जगह</small></span></a><div class="top-actions"><button class="install-button" id="installButton" type="button" hidden>ऐप इंस्टॉल करें</button><a class="top-link" href="./index.html">वेबसाइट ↗</a></div></header>
+<main>
+<p class="connection-status" id="connectionStatus" role="status" aria-live="polite">कनेक्शन जाँचा जा रहा है…</p><section class="welcome"><p class="eyebrow">आपका रोज़मर्रा का साथी</p><h1>नमस्ते!<br><span>आज क्या चाहिए?</span></h1><p>ज़रूरत खोजें, विकल्प समझें और सही सेवा तक पहुँचें।</p></section>
+<form class="search" id="appSearch" role="search"><label class="sr-only" for="appQuery">सेवा खोजें</label><span aria-hidden="true">⌕</span><input id="appQuery" type="search" placeholder="टैक्सी, खाना, उत्पाद, मदद..."><button type="submit">खोजें</button></form>
+<section class="section" id="homePanel"><div class="section-head"><div><p class="eyebrow">एक ही जगह</p><h2>सेवाएँ चुनें</h2></div><span class="hint">डेमो</span></div>
+<div class="category-grid" id="categoryGrid">
+<button class="category active" type="button" data-category="all"><span>✦</span>सभी</button>
+<button class="category" type="button" data-category="travel"><span>🚕</span>यात्रा</button>
+<button class="category" type="button" data-category="food"><span>🍲</span>खाना</button>
+<button class="category" type="button" data-category="shopping"><span>🛍️</span>खरीदारी</button>
+<button class="category" type="button" data-category="maker"><span>🏭</span>निर्माता</button>
+<button class="category" type="button" data-category="people"><span>🤝</span>सीधा संपर्क</button>
+</div></section>
+<section class="section services-section" id="servicesPanel"><div class="section-head"><div><p class="eyebrow">आपके विकल्प</p><h2 id="resultsTitle">लोकप्रिय सेवाएँ</h2></div><span class="count" id="resultCount">6 विकल्प</span></div>
+<div class="service-list" id="serviceList">
+<article class="service-card" data-category="travel" data-search="यात्रा टैक्सी कैब बाइक ऑटो"><span class="service-icon travel">🚕</span><div><h3>यात्रा और टैक्सी</h3><p>उपलब्ध सेवा विकल्पों की जानकारी</p><small>बाहरी सेवा · उपलब्धता जाँचें</small></div><a href="#demoNotice" aria-label="यात्रा के बारे में जानकारी">↗</a></article>
+<article class="service-card" data-category="food" data-search="खाना भोजन रेस्टोरेंट डिलीवरी"><span class="service-icon food">🍲</span><div><h3>खाना और भोजन</h3><p>स्थानीय भोजन विकल्प खोजने का विचार</p><small>बाहरी सेवा · उपलब्धता जाँचें</small></div><a href="#demoNotice" aria-label="खाने के बारे में जानकारी">↗</a></article>
+<article class="service-card" data-category="shopping" data-search="खरीदारी उत्पाद सामान ऑनलाइन"><span class="service-icon shopping">🛍️</span><div><h3>ऑनलाइन खरीदारी</h3><p>उत्पादों और कीमतों की तुलना का विचार</p><small>बाहरी सेवा · लिंक अभी सक्रिय नहीं</small></div><a href="./products.html" aria-label="उत्पाद डेमो खोलें">↗</a></article>
+<article class="service-card" data-category="maker" data-search="निर्माता फैक्ट्री उत्पाद बिजनेस"><span class="service-icon maker">🏭</span><div><h3>निर्माता से सीधे</h3><p>निर्माता और खरीदार को जोड़ने का मंच</p><small>सीधी पूछताछ · डेमो</small></div><a href="./manufacturers.html" aria-label="निर्माता पेज खोलें">↗</a></article>
+<article class="service-card" data-category="people" data-search="लोग मदद सेवा पर्सन टू पर्सन"><span class="service-icon people">🤝</span><div><h3>लोगों से सीधा संपर्क</h3><p>मदद माँगें या सेवा देने का विचार साझा करें</p><small>सुरक्षा नियम लागू होंगे · डेमो</small></div><a href="./connect.html" aria-label="सीधा संपर्क डेमो खोलें">↗</a></article>
+<article class="service-card" data-category="shopping" data-search="स्थानीय दुकान रोजमर्रा जरूरत"><span class="service-icon local">🏪</span><div><h3>स्थानीय दुकानें</h3><p>स्थानीय व्यवसायों को खोजने की सुविधा</p><small>अभी वास्तविक सूची उपलब्ध नहीं</small></div><a href="#demoNotice" aria-label="स्थानीय दुकानों की जानकारी">↗</a></article>
+</div><p class="empty-state" id="emptyState" hidden>इस खोज से कोई विकल्प नहीं मिला। दूसरा शब्द आज़माएँ।</p></section>
+<section class="feature-panel"><div class="feature-icon">🌱</div><div><p class="eyebrow">हमारा उद्देश्य</p><h2>पहले जनता और निर्माता का फायदा</h2><p>कम खर्च, पारदर्शी विकल्प और अधिकतम उपयोगकर्ता लाभ — NOVA ONE का प्रस्तावित मॉडल।</p><a href="./docs/business-model.md">व्यवसाय मॉडल पढ़ें ↗</a></div></section>
+<section class="quick-links"><a href="./partners.html"><span>🌐</span><b>पार्टनर निर्देशिका</b><small>आधिकारिक प्लेटफॉर्म</small></a><a href="./manufacturers.html"><span>🏭</span><b>निर्माता जुड़ें</b><small>अपना व्यवसाय दिखाएँ</small></a><a href="./connect.html"><span>🤝</span><b>सीधा संपर्क</b><small>लोगों से जुड़ें</small></a><a href="./operator.html"><span>⚙️</span><b>ऑपरेटर पैनल</b><small>प्रोजेक्ट प्रबंधन</small></a></section>
+<section class="notice" id="demoNotice"><b>यह अभी ऐप का इंटरैक्टिव डेमो है।</b><p>लाइव टैक्सी/फूड/शॉपिंग API, वास्तविक विक्रेता, लॉगिन, भुगतान और संदेश सेवा अभी कनेक्ट नहीं हैं। यहाँ कोई निजी जानकारी जमा या सर्वर पर सेव नहीं होती। वास्तविक लॉन्च से पहले अनुमति, सुरक्षा और स्थानीय परीक्षण आवश्यक हैं।</p></section>
+</main>
+<nav class="bottom-nav" aria-label="मुख्य नेविगेशन"><a class="selected" href="#homePanel"><span>⌂</span>होम</a><a href="#servicesPanel"><span>⌕</span>खोजें</a><a href="./manufacturers.html"><span>▦</span>निर्माता</a><a href="./operator.html"><span>☰</span>मेरा NOVA</a></nav>
+</div>
+<script src="./assets/app.js" defer></script>
+</body></html>

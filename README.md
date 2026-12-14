@@ -6,7 +6,7 @@ NOVA ONE is an early-stage, mobile-first concept for bringing everyday services 
 
 ## Current prototype
 
-The first front-end prototype is available in [index.html](./index.html), with the P2P concept at [connect.html](./connect.html), the manufacturer concept at [manufacturers.html](./manufacturers.html), and product listing preview at [products.html](./products.html).
+The first front-end prototype is available in [index.html](./index.html), with a separate mobile app experience at [app.html](./app.html), with the P2P concept at [connect.html](./connect.html), the manufacturer concept at [manufacturers.html](./manufacturers.html), and product listing preview at [products.html](./products.html).
 
 It includes:
 - A responsive mobile-first landing page.
@@ -73,3 +73,7 @@ The prioritised, public-first implementation sequence and acceptance criteria ar
 ## Ownership
 
 This repository is maintained under the GitHub account that owns `ayaanchat/Nova-one`.
+
+
+## Partner directory
+See [partners.html](./partners.html) for official platform developer/partner entry points and [docs/partner-outreach-plan.md](./docs/partner-outreach-plan.md) for the approval and Play Store readiness checklist. These are prospective contacts only; no partnership is claimed.

@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827"><meta name="description" content="NOVA ONE operator dashboard for project progress, launch tasks and social publishing preparation.">
-<title>NOVA ONE — Operator Desk</title>
+<meta name="theme-color" content="#101827"><meta name="description" content="NOVA ONE प्रोजेक्ट की प्रगति, लॉन्च कार्यों और सोशल मीडिया तैयारी का डैशबोर्ड।">
+<title>NOVA ONE — संचालन डेस्क</title>
 <style>
 :root{--bg:#091321;--panel:#132238;--line:#29415c;--text:#f4f7fb;--muted:#a7b7cb;--mint:#65e0bd;--blue:#83aaff}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#193b5c 0,transparent 35%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -13,43 +13,43 @@ h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;margin:42px 0 10px}.muted{c
 </style>
 </head>
 <body><main>
-<header class="top"><div class="brand">NOVA <span>ONE</span></div><span class="status">OPERATOR DESK · PREVIEW</span></header>
-<section class="intro"><h1>One place to<br><span style="color:var(--mint)">move NOVA ONE forward.</span></h1><p class="muted">A simple founder dashboard for project links, launch preparation and approved social publishing. Your accounts and project ownership stay with you.</p></section>
+<header class="top"><div class="brand">NOVA <span>ONE</span></div><span class="status">संचालन डेस्क · पूर्वावलोकन</span></header>
+<section class="intro"><h1>NOVA ONE को<br><span style="color:var(--mint)">आगे बढ़ाने की एक जगह।</span></h1><p class="muted">प्रोजेक्ट लिंक, लॉन्च की तैयारी और आपकी मंज़ूरी से सोशल मीडिया प्रकाशन के लिए संस्थापक डैशबोर्ड। आपके अकाउंट और प्रोजेक्ट का स्वामित्व आपके पास रहेगा।</p></section>
 <section class="grid">
-<article class="card"><h2>Project workspace</h2><p class="muted">Open the source code and operating plan.</p><div class="links"><a class="link" href="https://github.com/ayaanchat/Nova-one" target="_blank" rel="noopener">GitHub repository ↗</a><a class="link" href="./index.html">Open prototype ↗</a><a class="link" href="./docs/ai-operator-blueprint.md">AI operator plan ↗</a></div></article>
-<article class="card"><h2>Social media workspaces</h2><p class="muted">Create and own the official profiles using your own email and phone.</p><div class="links"><a class="link" href="https://www.facebook.com/pages/create/" target="_blank" rel="noopener">Create Facebook Page ↗</a><a class="link" href="https://www.instagram.com/" target="_blank" rel="noopener">Open Instagram ↗</a><a class="link" href="https://x.com/" target="_blank" rel="noopener">Open X ↗</a></div><p class="muted">Suggested handles: @novaone.official · @NOVAONE (availability not checked).</p></article>
-<article class="card"><h2>Launch checklist</h2><p class="muted">Progress is saved only in this browser on this device.</p><div class="meter"><span id="progress"></span></div><p id="count" class="muted" aria-live="polite">0 of 6 completed</p>
+<article class="card"><h2>प्रोजेक्ट कार्यक्षेत्र</h2><p class="muted">सोर्स कोड और संचालन योजना खोलें।</p><div class="links"><a class="link" href="https://github.com/ayaanchat/Nova-one" target="_blank" rel="noopener">GitHub रिपॉज़िटरी ↗</a><a class="link" href="./index.html">प्रोटोटाइप खोलें ↗</a><a class="link" href="./docs/ai-operator-blueprint.md">AI संचालन योजना ↗</a></div></article>
+<article class="card"><h2>सोशल मीडिया कार्यक्षेत्र</h2><p class="muted">अपने ईमेल और फोन का उपयोग करके आधिकारिक प्रोफाइल बनाएँ और उनका स्वामित्व अपने पास रखें।</p><div class="links"><a class="link" href="https://www.facebook.com/pages/create/" target="_blank" rel="noopener">Facebook पेज बनाएँ ↗</a><a class="link" href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram खोलें ↗</a><a class="link" href="https://x.com/" target="_blank" rel="noopener">X खोलें ↗</a></div><p class="muted">सुझाए गए हैंडल: @novaone.official · @NOVAONE (उपलब्धता जाँची नहीं गई है)।</p></article>
+<article class="card"><h2>लॉन्च चेकलिस्ट</h2><p class="muted">प्रगति केवल इसी डिवाइस के इस ब्राउज़र में सेव होती है।</p><div class="meter"><span id="progress"></span></div><p id="count" class="muted" aria-live="polite">0 में से 6 पूरे</p>
 <div id="tasks">
-<div class="task"><input type="checkbox" id="t1"><label for="t1">Review the mobile prototype</label></div>
-<div class="task"><input type="checkbox" id="t2"><label for="t2">Create and secure Facebook Page</label></div>
-<div class="task"><input type="checkbox" id="t3"><label for="t3">Create and secure Instagram profile</label></div>
-<div class="task"><input type="checkbox" id="t4"><label for="t4">Create and secure X profile</label></div>
-<div class="task"><input type="checkbox" id="t5"><label for="t5">Choose the first pilot area and category</label></div>
-<div class="task"><input type="checkbox" id="t6"><label for="t6">Set up and test a secure backend before public sign-ups</label></div>
+<div class="task"><input type="checkbox" id="t1"><label for="t1">मोबाइल प्रोटोटाइप की जाँच करें</label></div>
+<div class="task"><input type="checkbox" id="t2"><label for="t2">Facebook पेज बनाएँ और सुरक्षित करें</label></div>
+<div class="task"><input type="checkbox" id="t3"><label for="t3">Instagram प्रोफाइल बनाएँ और सुरक्षित करें</label></div>
+<div class="task"><input type="checkbox" id="t4"><label for="t4">X प्रोफाइल बनाएँ और सुरक्षित करें</label></div>
+<div class="task"><input type="checkbox" id="t5"><label for="t5">पहला पायलट क्षेत्र और श्रेणी चुनें</label></div>
+<div class="task"><input type="checkbox" id="t6"><label for="t6">पब्लिक साइन-अप से पहले सुरक्षित बैकएंड बनाएँ और जाँचें</label></div>
 </div></article>
-<article class="card"><h2>First social launch post</h2><div class="copybox" id="post">Welcome to NOVA ONE! 🌍
+<article class="card"><h2>पहली सोशल मीडिया लॉन्च पोस्ट</h2><div class="copybox" id="post">NOVA ONE में आपका स्वागत है! 🌍
 
-One Window. Many Possibilities.
+एक विंडो। अनेक संभावनाएँ।
 
-We are building a people-first platform to make it easier to discover everyday services, connect directly with manufacturers, and find useful opportunities.
+हम लोगों को प्राथमिकता देने वाला मंच बना रहे हैं, जहाँ रोज़मर्रा की सेवाएँ ढूँढना, निर्माताओं से सीधे जुड़ना और उपयोगी अवसर पाना आसान हो।
 
-Our principles:
-• Affordable access
-• Direct connections
-• Fair opportunities
-• Respectful partnerships
+हमारे सिद्धांत:
+• किफायती पहुँच
+• सीधा जुड़ाव
+• समान अवसर
+• सम्मानजनक साझेदारी
 
-We are at the beginning of this journey. Follow along as we build NOVA ONE step by step.
+यह सफर अभी शुरू हुआ है। NOVA ONE को कदम-दर-कदम बनाते हुए हमारे साथ जुड़ें।
 
-#NOVAONE #PeopleFirst #DigitalIndia #Innovation</div><div class="links"><button class="btn" id="copy">Copy launch post</button></div><p id="copyStatus" class="muted" aria-live="polite"></p></article>
+#NOVAONE #PeopleFirst #DigitalIndia #Innovation</div><div class="links"><button class="btn" id="copy">लॉन्च पोस्ट कॉपी करें</button></div><p id="copyStatus" class="muted" aria-live="polite"></p></article>
 </section>
-<div class="note"><strong>Important:</strong> This is a dashboard preview, not a connected social-media control panel. It does not log in, publish posts, read messages, or transmit checklist data. Live integrations need official permissions and secure backend work. Do not share passwords or OTPs.</div>
-<footer>© NOVA ONE · Founder-owned project · One Window. Many Possibilities.</footer>
+<div class="note"><strong>महत्वपूर्ण:</strong> यह डैशबोर्ड का पूर्वावलोकन है, जुड़ा हुआ सोशल मीडिया कंट्रोल पैनल नहीं। यह लॉगिन, पोस्ट प्रकाशित, संदेश पढ़ या चेकलिस्ट डेटा भेज नहीं सकता। लाइव इंटीग्रेशन के लिए आधिकारिक अनुमति और सुरक्षित बैकएंड ज़रूरी हैं। पासवर्ड या OTP साझा न करें।</div>
+<footer>© NOVA ONE · संस्थापक के स्वामित्व वाला प्रोजेक्ट · एक विंडो। अनेक संभावनाएँ।</footer>
 </main>
 <script>
 const ids=["t1","t2","t3","t4","t5","t6"];
-function refresh(){let done=0;ids.forEach(id=>{const el=document.getElementById(id);el.checked=localStorage.getItem("nova-one-"+id)==="1";if(el.checked)done++;});document.getElementById("progress").style.width=(done/ids.length*100)+"%";document.getElementById("count").textContent=done+" of "+ids.length+" completed";}
+function refresh(){let done=0;ids.forEach(id=>{const el=document.getElementById(id);el.checked=localStorage.getItem("nova-one-"+id)==="1";if(el.checked)done++;});document.getElementById("progress").style.width=(done/ids.length*100)+"%";document.getElementById("count").textContent=ids.length+" में से "+done+" पूरे";}
 ids.forEach(id=>document.getElementById(id).addEventListener("change",e=>{localStorage.setItem("nova-one-"+id,e.target.checked?"1":"0");refresh();}));
-document.getElementById("copy").addEventListener("click",async()=>{const text=document.getElementById("post").innerText;try{await navigator.clipboard.writeText(text);document.getElementById("copyStatus").textContent="Launch post copied."; }catch(e){document.getElementById("copyStatus").textContent="Copy is unavailable in this browser. Select the post text and copy it manually."; }});
+document.getElementById("copy").addEventListener("click",async()=>{const text=document.getElementById("post").innerText;try{await navigator.clipboard.writeText(text);document.getElementById("copyStatus").textContent="लॉन्च पोस्ट कॉपी हो गई।"; }catch(e){document.getElementById("copyStatus").textContent="इस ब्राउज़र में कॉपी सुविधा उपलब्ध नहीं है। पोस्ट का टेक्स्ट चुनकर मैन्युअल रूप से कॉपी करें।"; }});
 refresh();
 </script></body></html>
