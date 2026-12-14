@@ -56,6 +56,10 @@ A proposed Supabase/PostgreSQL schema and security-first backend plan are availa
 - [docs/pilot-operations.md](./docs/pilot-operations.md): manual manufacturer onboarding, product review, reporting, privacy rules, and a go-live checklist.
 - [docs/security-test-plan.md](./docs/security-test-plan.md): two-account RLS test matrix and moderation checks. This is a plan only; no tests have been run against a live Supabase project.
 
+## Phase 1 MVP build plan
+
+The prioritised, public-first implementation sequence and acceptance criteria are in [docs/phase-1-mvp-plan.md](./docs/phase-1-mvp-plan.md). The first MVP focuses on an approved manufacturer catalogue and consent-based enquiries; payments and unapproved third-party integrations remain out of scope.
+
 ## Next development milestones
 
 1. Validate the prototype on mobile.
