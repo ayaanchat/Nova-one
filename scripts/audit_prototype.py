@@ -99,7 +99,7 @@ def check_pwa():
         return
 
     source = service_worker.read_text(encoding="utf-8")
-    match = re.search(r"const\\s+APP_SHELL\\s*=\\s*(\\[[\\s\\S]*?\\])\\s*;", source)
+    match = re.search(r"const\s+APP_SHELL\s*=\s*(\[[\s\S]*?\])\s*;", source)
     if not match:
         errors.append("service-worker.js: APP_SHELL array not found")
         return
