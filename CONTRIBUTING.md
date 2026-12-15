@@ -20,8 +20,12 @@ Welcome! NOVA ONE is an early-stage, public-benefit project. We welcome develope
 - Cite reliable sources and show the content's grade/level, language, learning objective, and review date.
 - Do not collect identifiable information about children. Any future pilot involving minors requires guardian/school consent, data minimisation, safeguarding, and legal review.
 
-## Review and ownership
-All contributions are reviewed before merging. AI-assisted work must be disclosed in the pull request; human contributors remain responsible for correctness and licensing. Contributors retain their rights subject to the repository's published license. Do not assume a volunteer role is paid or an employment offer.
+## Review, attribution, and licensing
+- All contributions are reviewed before merging. AI-assisted work must be disclosed in the pull request; human contributors remain responsible for correctness, attribution, and rights to submit the work.
+- Contributors retain copyright in their original contributions unless they separately agree otherwise.
+- **This repository currently has no `LICENSE` file.** Do not assume that the project is already distributed under an open-source license or that others have permission to reuse contributions. The project owner should publish a clear license before inviting broad external reuse.
+- Do not submit code, images, text, datasets, or other material unless you have the rights and permissions needed to contribute it.
+- Do not assume a volunteer role is paid or an employment offer.
 
 ## How to introduce yourself
 Open a GitHub issue using the contributor-introduction template or comment on the open contributor call. Share only a public GitHub profile and relevant experience; do not post phone numbers, addresses, identity documents, or other sensitive data.
