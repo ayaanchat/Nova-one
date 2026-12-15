@@ -1,0 +1,51 @@
+name: NOVA ONE prototype audit
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  prototype-smoke-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate app shell and page basics
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, existsSync } from 'node:fs';
+          import { resolve } from 'node:path';
+
+          const sw = readFileSync('service-worker.js', 'utf8');
+          const match = sw.match(/const APP_SHELL = \[([\s\S]*?)\];/);
+          if (!match) throw new Error('APP_SHELL array not found in service-worker.js');
+
+          const paths = [...match[1].matchAll(/["']([^"']+)["']/g)].map((m) => m[1]);
+          if (paths.length === 0) throw new Error('APP_SHELL is empty');
+          if (new Set(paths).size !== paths.length) throw new Error('APP_SHELL contains duplicate paths');
+
+          for (const path of paths) {
+            const localPath = path.replace(/^\.\//, '');
+            if (!existsSync(resolve(localPath))) throw new Error(`Missing offline app-shell file: ${path}`);
+          }
+
+          const pages = ['index.html', 'operator.html', 'connect.html', 'manufacturers.html', 'products.html'];
+          for (const page of pages) {
+            const html = readFileSync(page, 'utf8');
+            if (!/<html\\b[^>]*\\blang=["'][^"']+["']/i.test(html)) throw new Error(`${page}: missing html lang attribute`);
+            if (!/<meta\\s+name=["']viewport["']/i.test(html)) throw new Error(`${page}: missing viewport meta tag`);
+            if (!/<title>[^<]+<\\/title>/i.test(html)) throw new Error(`${page}: missing title`);
+          }
+
+          console.log(`Audit passed: ${paths.length} offline assets and ${pages.length} mobile pages checked.`);
+          NODE
