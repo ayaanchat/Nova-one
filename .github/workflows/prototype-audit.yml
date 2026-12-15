@@ -42,9 +42,9 @@ jobs:
           const pages = ['index.html', 'operator.html', 'connect.html', 'manufacturers.html', 'products.html'];
           for (const page of pages) {
             const html = readFileSync(page, 'utf8');
-            if (!/<html\\b[^>]*\\blang=["'][^"']+["']/i.test(html)) throw new Error(`${page}: missing html lang attribute`);
-            if (!/<meta\\s+name=["']viewport["']/i.test(html)) throw new Error(`${page}: missing viewport meta tag`);
-            if (!/<title>[^<]+<\\/title>/i.test(html)) throw new Error(`${page}: missing title`);
+            if (!/<html\b[^>]*\blang=["'][^"']+["']/i.test(html)) throw new Error(`${page}: missing html lang attribute`);
+            if (!/<meta\s+name=["']viewport["']/i.test(html)) throw new Error(`${page}: missing viewport meta tag`);
+            if (!/<title>[^<]+<\/title>/i.test(html)) throw new Error(`${page}: missing title`);
           }
 
           console.log(`Audit passed: ${paths.length} offline assets and ${pages.length} mobile pages checked.`);
