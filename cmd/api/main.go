@@ -17,7 +17,7 @@ type healthResponse struct {
 	Service string `json:"service"`
 }
 
-func main() {
+func newHandler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("Content-Type", "application/json; charset=utf-8")
@@ -27,7 +27,10 @@ func main() {
 			Service: "nova-one-api",
 		})
 	})
+	return mux
+}
 
+func main() {
 	addr := os.Getenv("NOVA_ADDR")
 	if addr == "" {
 		addr = ":8080"
@@ -35,7 +38,7 @@ func main() {
 
 	server := &http.Server{
 		Addr:              addr,
-		Handler:           mux,
+		Handler:           newHandler(),
 		ReadHeaderTimeout: 5 * time.Second,
 		ReadTimeout:       10 * time.Second,
 		WriteTimeout:      15 * time.Second,
