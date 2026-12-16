@@ -21,7 +21,7 @@ It includes:
 - A public-first business policy proposal in [docs/business-model.md](./docs/business-model.md), including a proposed free basic pilot listing and 0% NOVA ONE commission on direct enquiries.
 - A basic client-side safety check that blocks common contact/account details and requires acknowledgement before showing a P2P preview.
 - A web app manifest and SVG app icon for installability on supported browsers.
-- A service worker that caches the app shell for basic offline reopening.
+- A service worker that caches only an explicit static app-shell allowlist; API and other dynamic responses are excluded from offline caching.
 
 ## Important status
 
