@@ -45,6 +45,10 @@ The intended model is **Direct connection + Third-party platforms**:
 
 NOVA ONE is designed to prioritise customer value, fair manufacturer access, and respectful third-party partnerships. The proposed pilot keeps basic customer access and manufacturer listings free, charges no NOVA ONE commission on direct manufacturer enquiries, and permits third-party referral fees only where authorised and disclosed. This is a policy proposal, not an active marketplace or a promise about third-party prices.
 
+## OpenAI partnership and revenue roadmap
+
+The independent-ownership strategy, OpenAI API / ChatGPT Apps SDK / Partner Network pathways, revenue experiments, cost controls, and application-readiness checklist are documented in [docs/openai-partnership-and-revenue-plan.md](./docs/openai-partnership-and-revenue-plan.md). This is a roadmap only; no OpenAI partnership or revenue is claimed.
+
 ## AI operator and connected apps
 
 The operating plan for using ChatGPT as NOVA ONE's AI-assisted operations desk is in [docs/ai-operator-blueprint.md](./docs/ai-operator-blueprint.md). It defines what can be drafted or coordinated, which actions need the owner's approval, how official app connections should be secured, and the phased path toward social media and service integrations. It does not claim that external accounts are already connected.
