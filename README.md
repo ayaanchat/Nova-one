@@ -6,6 +6,8 @@ NOVA ONE is an early-stage, mobile-first concept for bringing everyday services 
 
 ## Current prototype
 
+The evidence-first Fact Check Desk is available at [fact-checker.html](./fact-checker.html), with its scope and safety rules documented in [docs/fact-checker-mvp.md](./docs/fact-checker-mvp.md). It generates research links only; live API and automated verdicts are not enabled.
+
 The first front-end prototype is available in [index.html](./index.html), with the P2P concept at [connect.html](./connect.html), the manufacturer concept at [manufacturers.html](./manufacturers.html), and product listing preview at [products.html](./products.html).
 
 It includes:
