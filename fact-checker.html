@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>NOVA ONE — AI Fact Check Desk</title>
+<style>
+:root{--bg:#0b1220;--panel:#121d30;--muted:#9aabc2;--text:#f4f7fb;--line:#26364d;--accent:#65e0bd;--blue:#7ba7ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#1a3450 0,transparent 38%),var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}.wrap{max-width:900px;margin:auto;padding:22px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.brand{font-weight:850;letter-spacing:.14em}.brand span{color:var(--accent)}a{color:var(--accent)}.back{font-size:.9rem;text-decoration:none}.hero{padding:42px 0 24px}.eyebrow{color:var(--accent);font-size:.78rem;letter-spacing:.17em;font-weight:750}.hero h1{font-size:clamp(2.2rem,7vw,3.7rem);line-height:1.05;margin:12px 0}.muted{color:var(--muted)}.panel{background:linear-gradient(145deg,#17253a,#111b2c);border:1px solid var(--line);border-radius:18px;padding:20px;margin:16px 0}.panel h2{margin:0 0 8px;font-size:1.15rem}label{display:block;font-weight:700;margin:12px 0 7px}textarea,input{width:100%;background:#0d1727;border:1px solid var(--line);border-radius:12px;padding:13px;color:var(--text);font:inherit}textarea{min-height:130px;resize:vertical}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}.btn{border:0;border-radius:12px;padding:12px 16px;background:var(--accent);color:#082019;font:inherit;font-weight:750;cursor:pointer}.btn.secondary{background:#243751;color:white;border:1px solid #38506b}.results{display:grid;gap:10px;margin-top:14px}.result{display:block;padding:13px;border:1px solid var(--line);border-radius:12px;background:#0d1727;text-decoration:none}.result strong{display:block;color:var(--text)}.result small{color:var(--muted)}.notice{border-left:3px solid var(--accent);padding:12px;background:#101e2d;color:var(--muted);font-size:.9rem}.steps{padding-left:20px;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:.82rem;padding:24px 0}@media(max-width:600px){.wrap{padding:16px}.hero{padding:32px 0 18px}.panel{padding:16px}}
+</style>
+</head>
+<body><main class="wrap">
+<header class="top"><div class="brand">NOVA <span>ONE</span></div><a class="back" href="./index.html">← Back to home</a></header>
+<section class="hero"><div class="eyebrow">EVIDENCE FIRST · HUMAN REVIEW</div><h1>AI Fact Check Desk</h1><p class="muted">Paste a viral claim. NOVA helps you find independent sources and organise the evidence before reaching a conclusion.</p></section>
+<section class="panel">
+<h2>1. Enter the claim</h2>
+<label for="claim">Claim text / वायरल दावा</label>
+<textarea id="claim" maxlength="2000" placeholder="Example: A post says the internet will shut down worldwide tomorrow..."></textarea>
+<label for="context">Optional context or original post URL</label>
+<input id="context" type="url" placeholder="https://x.com/...">
+<div class="actions"><button class="btn" id="searchBtn" type="button">Find evidence sources</button><button class="btn secondary" id="clearBtn" type="button">Clear</button></div>
+<div id="results" class="results" aria-live="polite"></div>
+</section>
+<section class="panel"><h2>2. Evidence review checklist</h2>
+<ul class="steps">
+<li>Find the original statement, author and publication date.</li>
+<li>Look for primary records: official notices, datasets, technical status pages or original documents.</li>
+<li>Compare at least two independent, credible sources.</li>
+<li>Check whether images, dates and quotations are used in their original context.</li>
+<li>Record what is confirmed, contradicted and still unknown.</li>
+</ul></section>
+<section class="panel"><h2>3. Verdict standard</h2>
+<p><strong>Not yet verified</strong> is the default until evidence is reviewed. Possible outcomes are: Supported, Misleading / missing context, Contradicted, or Insufficient evidence.</p>
+<div class="notice"><strong>Prototype transparency:</strong> This page does not automatically determine truth, call an AI model, query a live fact-check API, or save your claim. Search links open external websites. A future API integration requires a secured backend and API credentials; never put secret keys in this page.</div>
+</section>
+<footer>© NOVA ONE · Evidence first, conclusions second.</footer>
+</main>
+<script>
+const claim=document.getElementById('claim'), context=document.getElementById('context'), results=document.getElementById('results');
+function addLink(title,description,url){const a=document.createElement('a');a.className='result';a.href=url;a.target='_blank';a.rel='noopener noreferrer';const strong=document.createElement('strong');strong.textContent=title;const small=document.createElement('small');small.textContent=description;a.append(strong,small);results.append(a)}
+document.getElementById('searchBtn').addEventListener('click',()=>{
+ const q=claim.value.trim(); if(!q){claim.focus();claim.setCustomValidity('Please enter a claim first.');claim.reportValidity();claim.setCustomValidity('');return}
+ results.replaceChildren();const query=encodeURIComponent('"'+q+'"');
+ addLink('Search the exact claim','Look for matching reports and the original wording.','https://www.google.com/search?q='+query);
+ addLink('Google Fact Check Explorer','Search claims previously reviewed by fact-checking publishers.','https://toolbox.google.com/factcheck/explorer/search/'+encodeURIComponent(q));
+ addLink('Search official sources','Look for primary records, government notices and technical status pages.','https://www.google.com/search?q='+encodeURIComponent(q+' official statement OR status page'));
+ addLink('Search independent reporting','Compare reporting from independent news organisations.','https://www.google.com/search?q='+encodeURIComponent(q+' independent news report'));
+ if(context.value.trim())addLink('Open supplied original post','Inspect the URL supplied for context; this does not verify its contents.',context.value.trim());
+ const note=document.createElement('p');note.className='notice';note.textContent='No verdict has been generated. Open the sources, compare their evidence and record uncertainties before rating the claim.';results.append(note);
+});
+document.getElementById('clearBtn').addEventListener('click',()=>{claim.value='';context.value='';results.replaceChildren();claim.focus()});
+</script></body></html>
