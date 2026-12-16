@@ -4,6 +4,10 @@
 
 NOVA ONE is an early-stage, mobile-first concept for bringing everyday services and person-to-person connections into one simple starting point.
 
+## Bharat 24×7 education model
+
+The proposed national education-assistance model, learner pathways from Class 1 through postgraduate and professional study, teacher partnership, safety standards, phased delivery, and proposed ₹50/month introductory pricing are documented in [docs/bharat-education-model.md](./docs/bharat-education-model.md). This is a proposal, not a launched or fully available service. Course coverage will be phased and the ₹50 price must pass a real usage-cost pilot before paid launch.
+
 ## Current prototype
 
 The evidence-first Fact Check Desk is available at [fact-checker.html](./fact-checker.html), with its scope and safety rules documented in [docs/fact-checker-mvp.md](./docs/fact-checker-mvp.md). It generates research links only; live API and automated verdicts are not enabled.
@@ -26,6 +30,8 @@ It includes:
 ## Important status
 
 This is a front-end prototype only. Serve it over HTTPS (for example, GitHub Pages) to enable service workers and install prompts in supported browsers. It does **not** yet connect to Ola, Uber, Rapido, food delivery or shopping providers, payment gateways, or real P2P users. The P2P safety check is only a basic browser-side demo filter, not a security system or moderation service. No request form data is transmitted or stored. Live integrations will require provider approval/API access, backend services, privacy and security controls, and user-safety workflows.
+
+The education model is currently a written product proposal. It is not yet a live 24×7 AI tutor, does not yet cover every listed syllabus, and does not currently accept ₹50 subscriptions.
 
 ## Core platform workflows
 
