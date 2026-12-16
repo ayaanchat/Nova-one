@@ -45,6 +45,10 @@ The intended model is **Direct connection + Third-party platforms**:
 
 NOVA ONE is designed to prioritise customer value, fair manufacturer access, and respectful third-party partnerships. The proposed pilot keeps basic customer access and manufacturer listings free, charges no NOVA ONE commission on direct manufacturer enquiries, and permits third-party referral fees only where authorised and disclosed. This is a policy proposal, not an active marketplace or a promise about third-party prices.
 
+## People-first earning roadmap
+
+The first practical revenue-validation sequence, manufacturer pilot rules, education entry point, transparent monetisation options, and 30-day validation measures are documented in [docs/earning-first-roadmap.md](./docs/earning-first-roadmap.md). This is a plan, not a claim of current revenue or active partnerships.
+
 ## OpenAI partnership and revenue roadmap
 
 The independent-ownership strategy, OpenAI API / ChatGPT Apps SDK / Partner Network pathways, revenue experiments, cost controls, and application-readiness checklist are documented in [docs/openai-partnership-and-revenue-plan.md](./docs/openai-partnership-and-revenue-plan.md). This is a roadmap only; no OpenAI partnership or revenue is claimed.
