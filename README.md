@@ -8,6 +8,10 @@ NOVA ONE is an early-stage, mobile-first concept for bringing everyday services 
 
 The proposed national education-assistance model, learner pathways from Class 1 through postgraduate and professional study, teacher partnership, safety standards, phased delivery, and proposed ₹50/month introductory pricing are documented in [docs/bharat-education-model.md](./docs/bharat-education-model.md). This is a proposal, not a launched or fully available service. Course coverage will be phased and the ₹50 price must pass a real usage-cost pilot before paid launch.
 
+## Education MVP launch gates
+
+The practical, zero-investment sequence for publishing and validating the education pilot, then safely adding embedded AI and learner accounts, is in [docs/education-live-launch-gates.md](./docs/education-live-launch-gates.md). The checklist distinguishes what exists from what still needs deployment, testing, and approval.
+
 ## Current prototype
 
 The evidence-first Fact Check Desk is available at [fact-checker.html](./fact-checker.html), with its scope and safety rules documented in [docs/fact-checker-mvp.md](./docs/fact-checker-mvp.md). It generates research links only; live API and automated verdicts are not enabled.
