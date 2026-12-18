@@ -12,6 +12,7 @@
 <header class="top"><div class="brand">NOVA <span>ONE</span></div><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><a href="./study.html" style="color:var(--accent);text-decoration:none;font-weight:700;font-size:.85rem">Education Desk ↗</a> <a href="./fact-checker.html" style="color:var(--accent);text-decoration:none;font-weight:700;font-size:.85rem">Fact Check Desk ↗</a> <a href="./operator.html" style="color:var(--accent);text-decoration:none;font-weight:700;font-size:.85rem">Operator Desk ↗</a><div class="pill">EARLY PROTOTYPE</div></div></header>
 <section class="hero"><div class="eyebrow">सीखें • समझें • आगे बढ़ें</div><h1>आपकी पढ़ाई का साथी,<br><span style="color:var(--accent)">NOVA ONE.</span></h1><p>कक्षा से प्रतियोगी परीक्षाओं तक — सरल भाषा में सवाल पूछें, पढ़ाई का अनुरोध तैयार करें और मुफ्त अध्ययन संसाधनों तक पहुँचें।</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:18px"><a class="btn" href="./study.html" style="text-decoration:none">शिक्षा डेस्क खोलें ↗</a><a class="btn secondary" href="#categories" style="text-decoration:none">अन्य सेवाएँ देखें</a></div></section>
 <div class="section-head"><h2>Explore categories</h2><span class="muted">Choose what you need</span></div>
+<div class="search" role="search"><input id="search" type="search" placeholder="सेवा खोजें — जैसे पढ़ाई, खाना, यात्रा" aria-label="सेवाएँ खोजें" oninput="searchServices()"></div>
 <section class="grid" id="categories">
 <button class="tile active" data-cat="all"><span class="emoji">✨</span><strong>All services</strong><small>Everything in one view</small></button>
 <button class="tile" data-cat="mobility"><span class="emoji">🚕</span><strong>Mobility</strong><small>Rides and travel</small></button>
@@ -36,8 +37,10 @@
 </main>
 <script>
 const tiles=[...document.querySelectorAll('.tile')], rows=[...document.querySelectorAll('.service-row')];
-function filter(cat){tiles.forEach(t=>t.classList.toggle('active',t.dataset.cat===cat));rows.forEach(r=>r.hidden=cat!=='all'&&r.dataset.cat!==cat);document.getElementById('listTitle').textContent=cat==='all'?'Popular starting points':'Explore '+cat+' services'}
+let activeCategory='all';
+function applyServiceFilters(){const q=document.getElementById('search').value.trim().toLocaleLowerCase('hi');let shown=0;rows.forEach(r=>{const categoryMatch=activeCategory==='all'||r.dataset.cat===activeCategory;const queryMatch=!q||r.innerText.toLocaleLowerCase('hi').includes(q);const visible=categoryMatch&&queryMatch;r.hidden=!visible;if(visible)shown++});document.getElementById('listTitle').textContent=q?'खोज परिणाम ('+shown+')':activeCategory==='all'?'Popular starting points':'Explore '+activeCategory+' services'}
+function filter(cat){activeCategory=cat;tiles.forEach(t=>t.classList.toggle('active',t.dataset.cat===cat));applyServiceFilters()}
 tiles.forEach(t=>t.addEventListener('click',()=>filter(t.dataset.cat)));
-function searchServices(){const q=document.getElementById('search').value.toLowerCase();let shown=0;rows.forEach(r=>{const yes=r.innerText.toLowerCase().includes(q);r.hidden=!yes;shown+=yes?1:0});document.getElementById('listTitle').textContent=q?'Search results ('+shown+')':'Popular starting points'}
+function searchServices(){applyServiceFilters()}
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js').catch(()=>{}));}\ndocument.getElementById('requestForm').addEventListener('submit',e=>{e.preventDefault();document.getElementById('status').textContent='Demo request created locally. No information was sent or stored.';e.target.reset()});
 </script></body></html>
