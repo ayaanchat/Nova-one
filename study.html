@@ -21,7 +21,7 @@ document.querySelectorAll(".quiz button").forEach(b=>b.onclick=()=>$("quizResult
 if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));
 
 const progressKey="nova-one-study-days-v1";
-function loadStudyDays(){try{const v=JSON.parse(localStorage.getItem(progressKey)||"[]");return Array.isArray(v)?v.filter(x=>/^\\d{4}-\\d{2}-\\d{2}$/.test(x)):[]}catch(e){return[]}}
+function loadStudyDays(){try{const v=JSON.parse(localStorage.getItem(progressKey)||"[]");return Array.isArray(v)?v.filter(x=>/^\d{4}-\d{2}-\d{2}$/.test(x)):[]}catch(e){return[]}}
 function renderStudyProgress(){const days=loadStudyDays();const today=new Date();const todayKey=[today.getFullYear(),String(today.getMonth()+1).padStart(2,"0"),String(today.getDate()).padStart(2,"0")].join("-");let streak=0;const cursor=new Date(today.getFullYear(),today.getMonth(),today.getDate());while(days.includes([cursor.getFullYear(),String(cursor.getMonth()+1).padStart(2,"0"),String(cursor.getDate()).padStart(2,"0")].join("-"))){streak++;cursor.setDate(cursor.getDate()-1)}$("studyProgress").textContent="कुल अध्ययन दिवस: "+days.length+" · लगातार दिन: "+streak+" · आज: "+(days.includes(todayKey)?"पूरा":"बाकी");}
 $("markStudy").onclick=()=>{const d=loadStudyDays();const n=new Date();const key=[n.getFullYear(),String(n.getMonth()+1).padStart(2,"0"),String(n.getDate()).padStart(2,"0")].join("-");if(!d.includes(key)){d.push(key);try{localStorage.setItem(progressKey,JSON.stringify(d));}catch(e){$("studyProgress").textContent="इस ब्राउज़र में प्रगति सेव नहीं हो सकी।";return;}}renderStudyProgress();};
 renderStudyProgress();
