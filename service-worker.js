@@ -1,4 +1,4 @@
-const CACHE_NAME = "nova-one-education-v10";
+const CACHE_NAME = "nova-one-education-v11";
 const APP_SHELL = [
   "./",
   "./index.html",
