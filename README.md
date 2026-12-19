@@ -4,6 +4,19 @@
 
 NOVA ONE is an early-stage, mobile-first concept for bringing everyday services and person-to-person connections into one simple starting point.
 
+## Current product direction — education first
+
+NOVA ONE's active product direction is now **education only**: a mobile-first learning assistant for students who need clear explanations, practice questions, revision support and guided learning in Hindi, English and Marathi.
+
+Earlier mobility, shopping, food, marketplace and person-to-person screens are legacy concept prototypes. They are not part of the current education MVP, and no third-party service integrations are being represented as active.
+
+### Honest implementation status
+
+- The current study experience is a static front-end prototype. It helps a learner prepare a structured question prompt and open an external AI service; it is **not** an AI tutor running inside NOVA ONE.
+- Student accounts, saved learning history, an in-app AI model, voice/image tutoring, teacher dashboards, payments and 24×7 service operations are not yet implemented.
+- Course coverage, language quality, child-safety controls, privacy protections and per-learner operating costs must be validated before a public launch.
+- Development should proceed in small, reviewable changes on feature branches and draft pull requests. No paid service, public launch or production data collection should be enabled without explicit owner approval.
+
 ## Bharat 24×7 education model
 
 The proposed national education-assistance model, learner pathways from Class 1 through postgraduate and professional study, teacher partnership, safety standards, phased delivery, and proposed ₹50/month introductory pricing are documented in [docs/bharat-education-model.md](./docs/bharat-education-model.md). This is a proposal, not a launched or fully available service. Course coverage will be phased and the ₹50 price must pass a real usage-cost pilot before paid launch.
