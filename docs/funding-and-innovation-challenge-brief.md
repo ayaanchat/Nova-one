@@ -1,7 +1,7 @@
 # NOVA ONE — Funding & Pilot Application Brief
 
 **Prepared:** 19 December 2026  
-**Applicant status:** Founder/entity details not yet supplied; complete before submitting.  
+**Applicant status:** Informal individual-led project started by AyaanChat with ChatGPT. No company, firm, NGO, DPIIT recognition, or government registration documents currently exist.  
 **Project stage:** Early prototype and product proposal. No active revenue, paid users, signed partners, or live AI tutor is claimed.
 
 ## 1. Short description
@@ -63,7 +63,15 @@ No revenue is active or guaranteed.
 
 NOVA ONE needs guidance on MVP validation, AI implementation with cost controls, student privacy and safety, curriculum review, institutional pilot design, and a sustainable business model.
 
-## 10. Application checks before submission
+## 10. Founder and registration status
+
+NOVA ONE is currently an informal project initiated by the founder (AyaanChat) with ChatGPT. It has no company, partnership, LLP, NGO, DPIIT recognition, or government registration documents. Do not describe it as a registered startup, company, nonprofit, or government-recognised entity.
+
+This does not prevent every kind of early-stage support. MAGIC's official incubation page says it supports early-stage startups, student innovators, MSMEs, entrepreneurs, and innovators across India; ask whether it can admit this individual-led, unregistered project for idea validation or pre-incubation. AIC-BAMU's official policy explicitly provides pre-incubation for groups/teams with an idea that have not incorporated; it also states that pre-incubation fees apply, so obtain the full fee schedule and terms before agreeing. Its full incubation route generally requires incorporation, with a limited relaxation under its policy.
+
+The Startup India Seed Fund Scheme is not currently an option as an unregistered individual: its official FAQ says individual entrepreneurs are ineligible and applicants must be DPIIT-recognised startups. Do not submit to that scheme until the required entity and recognition conditions are met.
+
+## 11. Application checks before submission
 
 - Confirm whether the specific programme accepts an unregistered individual founder or requires a registered entity.
 - Confirm whether education AI is within the programme's current challenge themes.
@@ -72,11 +80,11 @@ NOVA ONE needs guidance on MVP validation, AI implementation with cost controls,
 - Add founder's legal name, email, phone, city, team details, and any requested identity/entity information privately in the official form.
 - Attach only a real demo and accurate screenshots; do not claim deployment, AI integration, revenue, users, partnerships, or funding that do not exist.
 
-## 11. Relevant official contacts and opportunities
+## 12. Relevant official contacts and opportunities
 
 - MAGIC Incubation: https://www.magicincubation.com/ — contact@magicincubation.com, +91 88888 89667.
-- MAGIC AIMM 2026 challenge page: https://magicincubation.com/call-for-application-details.php?id=cfa_6b1b8d4dc1da07.64046631 — published deadline 21 December 2026. Confirm fit first: its listed domains do not explicitly name education, although it has a broad “Smart Cities & Society” category.
+- MAGIC AIMM 2026 challenge page: https://magicincubation.com/call-for-application-details.php?id=cfa_6b1b8d4dc1da07.64046631 — published deadline 21 December 2026. The official page accepts aspiring entrepreneurs and MVP/PoC-stage innovators, so an unregistered founder may be eligible to participate. However, education is not a named focus area; only apply if MAGIC confirms the education use case fits “Smart Cities & Society.”
 - AIC BAMU Cohort 5.0 notice: https://aicbamu.com/notificationdet?noti=OQ%3D%3D — the page displays a registration link; confirm that the cohort is still accepting applications and check all fees/terms.
 - AIC BAMU contact: https://aicbamu.com/contact — ceo.aic@bamu.ac.in, +91 240 240 3221.
 
-**Submission status:** This is a preparation brief only. No application, email, payment, or funding request has been submitted.
+**Submission status:** This is a preparation brief only. No application, email, payment, or funding request has been submitted. No registration fee or paid pre-incubation service has been approved.
