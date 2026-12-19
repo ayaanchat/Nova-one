@@ -1,18 +1,11 @@
 {
-  "name": "NOVA ONE",
+  "name": "NOVA ONE — शिक्षा साथी",
   "short_name": "NOVA ONE",
-  "description": "One window for everyday services and people connections.",
+  "description": "सरल भाषा में पढ़ाई, अभ्यास और मुफ्त अध्ययन संसाधन।",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0b1220",
-  "theme_color": "#101827",
-  "icons": [
-    {
-      "src": "./icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
-    }
-  ]
+  "theme_color": "#0b1220",
+  "icons": [{"src":"./icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}]
 }
