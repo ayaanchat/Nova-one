@@ -9,6 +9,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = ("index.html", "study.html", "404.html", "manifest.webmanifest", "service-worker.js", "icon.svg")
 
+
 class PageParser(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -16,6 +17,7 @@ class PageParser(HTMLParser):
         self.links = []
         self.lang = None
         self.viewport = False
+
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == "html":
@@ -27,6 +29,7 @@ class PageParser(HTMLParser):
         for attr in ("href", "src"):
             if attrs.get(attr):
                 self.links.append((attrs[attr], tag, attr))
+
 
 errors = []
 for name in REQUIRED:
@@ -46,6 +49,9 @@ for page in ROOT.glob("*.html"):
         if parsed.scheme or parsed.netloc or value.startswith(("#", "data:", "mailto:", "tel:", "javascript:")):
             continue
         target = (page.parent / parsed.path).resolve()
+        # A relative directory URL such as "./" resolves to its index page.
+        if target.is_dir():
+            target = target / "index.html"
         if not target.is_file():
             errors.append(f"{page.name}: {tag} {attr} का स्थानीय लक्ष्य नहीं मिला: {value}")
         elif parsed.fragment and target.suffix.lower() == ".html":
