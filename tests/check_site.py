@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Small dependency-free smoke checks for the NOVA ONE static website."""
+"""Dependency-free smoke checks for the NOVA ONE static website."""
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlparse
+import json
 import re
 import sys
 
@@ -45,9 +46,8 @@ for name in REQUIRED:
         errors.append(f"आवश्यक फ़ाइल नहीं मिली: {name}")
 
 for page in ROOT.glob("*.html"):
-    content = page.read_text(encoding="utf-8")
     parser = PageParser()
-    parser.feed(content)
+    parser.feed(page.read_text(encoding="utf-8"))
     if not parser.lang:
         errors.append(f"{page.name}: HTML भाषा (lang) निर्धारित नहीं है")
     if not parser.viewport:
@@ -60,7 +60,6 @@ for page in ROOT.glob("*.html"):
         if parsed.scheme or parsed.netloc or value.startswith(("#", "data:", "mailto:", "tel:", "javascript:")):
             continue
         target = (page.parent / parsed.path).resolve()
-        # A relative directory URL such as "./" resolves to its index page.
         if target.is_dir():
             target = target / "index.html"
         if not target.is_file():
@@ -79,12 +78,25 @@ if study_path.is_file():
         if element_id not in study_parser.ids:
             errors.append(f"study.html: जरूरी अध्ययन सुविधा का element नहीं मिला: {element_id}")
 
+manifest_path = ROOT / "manifest.webmanifest"
+if manifest_path.is_file():
+    try:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        for field in ("name", "short_name", "start_url", "display"):
+            if not manifest.get(field):
+                errors.append(f"manifest.webmanifest: जरूरी field खाली है: {field}")
+        for icon in manifest.get("icons", []):
+            icon_path = (ROOT / icon.get("src", "")).resolve()
+            if not icon_path.is_file():
+                errors.append(f"manifest.webmanifest: icon फ़ाइल नहीं मिली: {icon.get('src', '')}")
+    except (json.JSONDecodeError, OSError) as exc:
+        errors.append(f"manifest.webmanifest: JSON पढ़ने में समस्या: {exc}")
+
 # Guard against accidentally committing common secret/API-key patterns.
-for path in (ROOT / "index.html", ROOT / "study.html", ROOT / "service-worker.js"):
-    if path.is_file():
-        content = path.read_text(encoding="utf-8")
-        if re.search(r"\bsk-[A-Za-z0-9_-]{20,}\b|AIza[0-9A-Za-z_-]{30,}", content):
-            errors.append(f"{path.name}: संभावित API key/secret मिला; इसे सार्वजनिक फ़ाइल में न रखें")
+for name in ("index.html", "study.html", "service-worker.js"):
+    path = ROOT / name
+    if path.is_file() and re.search(r"\bsk-[A-Za-z0-9_-]{20,}\b|AIza[0-9A-Za-z_-]{30,}", path.read_text(encoding="utf-8")):
+        errors.append(f"{name}: संभावित API key/secret मिला; इसे सार्वजनिक फ़ाइल में न रखें")
 
 if errors:
     print("NOVA ONE जाँच असफल:")
@@ -92,4 +104,4 @@ if errors:
         print(" - " + error)
     sys.exit(1)
 
-print("NOVA ONE जाँच सफल: आवश्यक फ़ाइलें, मोबाइल viewport, स्थानीय लिंक, अद्वितीय IDs और अध्ययन डेस्क नियंत्रण ठीक हैं।")
+print("NOVA ONE जाँच सफल: आवश्यक फ़ाइलें, मोबाइल viewport, स्थानीय लिंक, अद्वितीय IDs, अध्ययन डेस्क और PWA manifest ठीक हैं।")
