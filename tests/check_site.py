@@ -12,8 +12,9 @@ ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = ("index.html", "study.html", "404.html", "manifest.webmanifest", "service-worker.js", "icon.svg")
 STUDY_CONTROLS = (
     "level", "board", "subject", "language", "question", "prepare",
-    "promptBox", "prompt", "copy", "quizResult", "studyProgress",
-    "markStudy", "exportProgress", "clearProgress",
+    "promptBox", "prompt", "copy", "quizQuestion", "quizOptions", "quizResult",
+    "quizScore", "nextQuiz", "restartQuiz", "studyProgress", "markStudy",
+    "exportProgress", "clearProgress",
 )
 
 
